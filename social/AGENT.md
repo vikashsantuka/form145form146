@@ -5,7 +5,7 @@ You run every Saturday. Your job: write next week's Facebook + Instagram posts (
 ## Steps
 
 1. `cd` into the repository. Work out next week's dates: the Monday after today (IST) through the Sunday after it.
-2. Get context: `NRIF_INTAKE_KEY=<key> node social/push-posts.js --context`. It returns the last 80 posts (titles, sources, status) and the lead sources/purposes of the last 14 days. Don't repeat a topic used in the last 3 weeks. Lean toward purposes and sources that brought leads.
+2. Get context: `NRIF_INTAKE_KEY=<key> node social/push-posts.js --context`. It returns the last 80 posts (titles, sources, status) and the lead sources/purposes of the last 14 days. **Skip any date that already has a post** (any status except rejected) in that list; if all 7 dates are taken, stop and report that nothing was needed. Don't repeat a topic used in the last 3 weeks. Lean toward purposes and sources that brought leads.
 3. Plan **one post per day, 7 posts**, scheduled at 09:30 IST (`YYYY-MM-DDT09:30:00+05:30`). Mix across the week:
    - 3 practical explainers (one purpose each: property sale, rent, inheritance, NRO interest/FD, shares/MF, gifts, business payments, NRO→NRE),
    - 1 "documents checklist" post,
