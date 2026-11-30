@@ -182,5 +182,54 @@
     });
   });
 
+  // WhatsApp safety net: before opening a chat, ask for name + phone and save it to the CRM
+  // (which also emails info@), so no WhatsApp enquiry is lost on the shared number.
+  var waDone = read('nrif_wa_lead') === '1';
+  function waModal(href) {
+    var box = document.createElement('div');
+    box.className = 'wa-gate';
+    box.innerHTML = '<form class="wa-gate-card" novalidate><button type="button" class="wa-gate-x" aria-label="Close">×</button>' +
+      '<h3>Chat with us on WhatsApp</h3><p class="muted small">So we can reply even if the chat gets missed, tell us who you are.</p>' +
+      '<label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>' +
+      '<label>Phone / WhatsApp number<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+44 7700 900123"></label>' +
+      '<p class="form-msg err" aria-live="polite"></p><button class="btn btn-primary" type="submit">Continue to WhatsApp</button></form>';
+    document.body.appendChild(box);
+    var f = box.querySelector('form'), msg = box.querySelector('.form-msg');
+    function close() { box.remove(); }
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    box.querySelector('.wa-gate-x').addEventListener('click', close);
+    f.querySelector('input').focus();
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = f.name.value.trim(), phone = f.phone.value.trim();
+      if (!name || phone.replace(/\D/g, '').length < 7) { msg.textContent = 'Please add your name and a phone number.'; return; }
+      var text = ''; try { text = decodeURIComponent((href.split('text=')[1] || '')); } catch (x) {}
+      var lead = {
+        name: name.slice(0, 120), phone: phone.slice(0, 40), purpose: 'WhatsApp chat',
+        message: ('Clicked a WhatsApp button and was sent to chat. Prefilled text: ' + text).slice(0, 2000),
+        lead_type: 'nri', channel: read('nrif_ref') ? 'referral' : 'direct',
+        source_page: location.pathname.slice(0, 300), landing_page: read('nrif_landing').slice(0, 300) || null,
+        referrer: read('nrif_referrer') || null, utm_source: read('nrif_utm_source') || null,
+        utm_medium: read('nrif_utm_medium') || null, utm_campaign: read('nrif_utm_campaign') || read('nrif_ref') || null
+      };
+      try {
+        fetch(CFG.supabaseUrl + '/rest/v1/nrif_leads', { method: 'POST', keepalive: true,
+          headers: { 'apikey': CFG.supabaseKey, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(lead) });
+      } catch (x) {}
+      store('nrif_wa_lead', '1'); waDone = true;
+      if (window.gtag) window.gtag('event', 'generate_lead', { purpose: 'WhatsApp chat' });
+      close();
+      var w = window.open(href, '_blank', 'noopener');
+      if (!w) location.href = href;
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/' + (CFG.whatsapp || 'x') + '"]');
+    if (!a || waDone || !CFG.supabaseUrl || a.closest('.form-msg')) return;
+    e.preventDefault();
+    waModal(a.href);
+  });
+
   function escapeHtml(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 })();
