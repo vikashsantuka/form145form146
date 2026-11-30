@@ -357,6 +357,15 @@ GUIDES = GUIDES + NEW_GUIDES
 
 GUIDE_SEO = {**NEW_SEO, '15ca-15cb-replaced-by-form-145-146': '15CA & 15CB are now Form 145 & 146: what changed (2026)', 'how-nris-repatriate-money-from-india': 'How NRIs repatriate money from India (2026 guide)', 'nri-property-sale-repatriation': 'NRI property sale: repatriate sale proceeds from India', 'repatriate-inheritance-nri': 'Inherited money for NRIs: tax and repatriation', 'why-banks-reject-remittances': 'Why banks reject remittances: 7 Form 145/146 mistakes'}
 
+# ---- Batch 2 guides (30 Nov 2026) and topic groups for the guides hub ----
+from guides_more import MORE_GUIDES, CATEGORIES as GUIDE_CATS, EXISTING_CATS, COMPLEX_SLUGS  # noqa: E402
+for _g in GUIDES:
+    _g.setdefault("cat", EXISTING_CATS.get(_g["slug"], "basics"))
+for _g in MORE_GUIDES:
+    _g.setdefault("date", "2026-11-30")
+    GUIDE_SEO[_g["slug"]] = _g["seo"]
+GUIDES = GUIDES + MORE_GUIDES
+
 
 def lead_form(L, heading="Get your Form 145 and Form 146", sub="Free check of what your bank needs. A specialist calls or WhatsApps you within one working day.",
               purpose="", lead_type="nri", fid="lead", show_bank=True, extra="", download=False, button="Get my free check", short=False):
@@ -654,6 +663,21 @@ def register(b):
 {cta_band(L)}""", priority="0.9")
 
     # ---------------- Use case pages ----------------
+    UC_GUIDES = {
+        "property-sale-proceeds": ["nri-property-sale-repatriation", "tds-on-nri-property-sale", "lower-tds-certificate-nri", "sell-inherited-property-nri", "documents-required-form-145-146"],
+        "rental-income": ["usd-1-million-repatriation-limit", "dtaa-trc-form-10f-nri", "nri-tds-refund", "documents-required-form-145-146"],
+        "inheritance": ["repatriate-inheritance-nri", "sell-inherited-property-nri", "usd-1-million-repatriation-limit", "documents-required-form-145-146"],
+        "nro-account-balance": ["nro-to-nre-transfer", "nro-vs-nre-repatriation", "lrs-vs-nro-usd-1-million-limit", "repatriate-pension-pf-nri", "dtaa-trc-form-10f-nri"],
+        "shares-mutual-funds": ["nri-shares-mutual-funds-repatriation", "nri-tds-refund", "dtaa-trc-form-10f-nri"],
+        "gift-family-maintenance": ["gift-from-parents-to-nri", "lrs-vs-nro-usd-1-million-limit", "oci-foreign-citizen-repatriation"],
+        "business-payments": ["form-145-146-foreign-vendor-payments", "do-i-need-form-146", "purpose-codes-for-remittance", "dtaa-trc-form-10f-nri"],
+    }
+    _gh = {g["slug"]: g["h1"] for g in GUIDES}
+
+    def uc_guides(L, slug):
+        items = "".join(f'<li><a href="{L("guides/" + s)}">{_gh[s]}</a></li>' for s in UC_GUIDES.get(slug, []) if s in _gh)
+        return f"<h2>Read more</h2><ul>{items}</ul>" if items else ""
+
     for u in USE_CASES:
         purpose_map = {"property-sale-proceeds": PURPOSES[0], "rental-income": PURPOSES[1], "inheritance": PURPOSES[2], "nro-account-balance": PURPOSES[3],
                        "shares-mutual-funds": PURPOSES[4], "gift-family-maintenance": PURPOSES[5], "business-payments": PURPOSES[6]}
@@ -670,6 +694,7 @@ def register(b):
 <ol><li>Free check of your documents and your bank's checklist.</li><li>CA computes the tax and issues <a href="{L('form-146')}">Form 146</a> with UDIN.</li><li><a href="{L('form-145')}">Form 145</a> filed free, matched to the certificate.</li><li>Form A2 and bank letter prepared; you submit, the bank remits.</li></ol>
 <h2>Price</h2><p>Form 145 free. Form 146 with bank paperwork {'₹1,499 including the tax computation' if u['slug'] in ('property-sale-proceeds','inheritance','business-payments','shares-mutual-funds') else '₹999'}. Anything extra is quoted before we start. <a href="{L('pricing')}">See pricing</a>.</p>
 <h2>Questions</h2>{faq_block(u['faq'])}
+{uc_guides(L, u['slug'])}
 </div><aside class="sticky-side" id="lead-{u['slug']}">{lead_form(L, purpose=purpose_map.get(u['slug'], ''), lead_type=lt, fid='uc')}</aside></div></section>{cta_band(L)}"""
         page(slug="repatriate/" + u["slug"], nav="send-money-abroad", title=f"{u['title']} | Form 145/146",
              desc=(u["intro"][:150].rsplit(" ", 1)[0] + "…"), h1=u["title"], crumb=u["short"], crumbs=[("Send money abroad", "send-money-abroad")],
@@ -748,31 +773,67 @@ def register(b):
 </div></section>""", priority="0.6")
 
     # ---------------- Guides ----------------
-    page(slug="guides", nav="guides", title="Guides: Form 145, Form 146 and NRI repatriation | " + b.SITE_NAME,
-         desc="Plain-English guides on Form 145 and Form 146 (15CA/15CB), NRO repatriation, property sale proceeds, inheritance and why banks reject remittances.",
-         h1="Guides", body=lambda L: f"""
-<section class="hero"><div class="wrap"><p class="eyebrow">Guides</p><h1>NRI repatriation guides</h1><p class="lead prose">Written by our CA desk, reviewed {b.REVIEWED}, in plain English.</p></div></section>
-<section><div class="wrap grid g3">{''.join(f'<a class="card" href="{L("guides/" + g["slug"])}"><span class="pill">{g["read"]} read</span><h3 style="margin-top:10px">{g["h1"]}</h3><p class="muted">{g["desc"]}</p><span class="more">Read →</span></a>' for g in GUIDES)}</div></section>""", priority="0.8")
+    def guide_card(L, g):
+        return f'<a class="card" href="{L("guides/" + g["slug"])}"><span class="pill">{g["read"]} read</span><h3 style="margin-top:10px">{g["h1"]}</h3><p class="muted">{g["desc"]}</p><span class="more">Read →</span></a>'
+
+    def guides_hub(L):
+        jump = " · ".join(f'<a href="#{c}">{n}</a>' for c, n, _ in GUIDE_CATS)
+        secs = ""
+        for c, n, d in GUIDE_CATS:
+            cards = "".join(guide_card(L, g) for g in GUIDES if g["cat"] == c)
+            secs += f'<section id="{c}"><div class="wrap"><h2>{n}</h2><p class="muted">{d}</p><div class="grid g3" style="margin-top:16px">{cards}</div></div></section>'
+        return f"""
+<section class="hero"><div class="wrap"><p class="eyebrow">Guides</p><h1>NRI repatriation guides</h1><p class="lead prose">{len(GUIDES)} plain-English guides on Form 145 and Form 146 (formerly 15CA and 15CB), moving money out of India, property, inheritance and tax. Written by our CA desk, reviewed {b.REVIEWED}.</p>
+<p class="small" style="margin-top:12px">Jump to: {jump}</p></div></section>
+{secs}
+<section><div class="wrap"><div class="callout"><b>Not sure where to start?</b> Try the free <a href="{L('form-146-checker')}">30-second Form 146 checker</a>, or <a href="{L('get-started')}">send us your case</a> and we will tell you exactly what your bank needs. Form 145 is free; Form 146 from {b.PRICE_STD} incl. GST.</div></div></section>"""
+
+    hub_list = {"@context": "https://schema.org", "@type": "ItemList", "name": "NRI repatriation guides",
+                "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": b.abs_url("guides/" + g["slug"]), "name": g["h1"]} for i, g in enumerate(GUIDES)]}
+    page(slug="guides", nav="guides", title="NRI guides: Form 145, Form 146 (15CA/15CB) and repatriation | " + b.SITE_NAME,
+         desc="Plain-English guides on Form 145 and Form 146 (15CA/15CB), NRO repatriation, the USD 1 million limit, property sale, inheritance, DTAA, TDS refunds and more.",
+         h1="Guides", body=guides_hub, schema=[hub_list], priority="0.8")
+
+    import re as _re
+
+    def fill(txt, L):
+        for k, v in {"{get-started}": L("get-started"), "{banks}": L("banks"), "{pricing}": L("pricing"), "{lower-tds}": L("guides/lower-tds-certificate-nri"),
+                     "{property}": L("repatriate/property-sale-proceeds"), "{brand}": b.BRAND, "{price_std}": b.PRICE_STD,
+                     "{price_complex}": b.PRICE_COMPLEX}.items():
+            txt = txt.replace(k, v)
+        txt = _re.sub(r"\{g:([a-z0-9-]+)\}", lambda m: L("guides/" + m.group(1)), txt)
+        return _re.sub(r"\{p:([a-z0-9/-]+)\}", lambda m: L(m.group(1)), txt)
 
     for g in GUIDES:
-        def body(L, g=g):
-            txt = g["body"]
-            for k, v in {"{get-started}": L("get-started"), "{banks}": L("banks"), "{pricing}": L("pricing"), "{lower-tds}": L("guides/lower-tds-certificate-nri"),
-                         "{property}": L("repatriate/property-sale-proceeds"), "{brand}": b.BRAND}.items():
-                txt = txt.replace(k, v)
-            others = "".join(f'<li><a href="{L("guides/" + o["slug"])}">{o["h1"]}</a></li>' for o in GUIDES if o["slug"] != g["slug"])[:2000]
+        faqs = [(q, a) for q, a in g.get("faqs", [])]
+
+        def body(L, g=g, faqs=faqs):
+            txt = fill(g["body"], L)
+            same = [o for o in GUIDES if o["slug"] != g["slug"] and o["cat"] == g["cat"]]
+            other = [o for o in GUIDES if o["slug"] != g["slug"] and o["cat"] != g["cat"]]
+            rel = (same + other)[:6]
+            related = "".join(f'<li><a href="{L("guides/" + o["slug"])}">{o["h1"]}</a></li>' for o in rel)
+            faq_html = f'<h2>Quick answers</h2>{faq_block([(q, fill(a, L)) for q, a in faqs])}' if faqs else ""
+            complex_case = g["slug"] in COMPLEX_SLUGS
+            price = (f"Form 146 with bank paperwork is {b.PRICE_COMPLEX} incl. GST for property, inheritance and capital gains cases"
+                     if complex_case else f"Form 146 with bank paperwork is from {b.PRICE_STD} incl. GST")
+            wa = b.wa_link("Hi, I read your guide: " + g["h1"] + ". Can you help with my case?")
             return f"""
 <section><div class="wrap article-grid" style="padding-top:20px"><article class="prose">
 <p class="eyebrow">Guide</p><h1>{g['h1']}</h1>
 <p class="meta">By the {b.BRAND} CA desk · Reviewed {b.REVIEWED} · {g['read']} read</p>
 {txt}
-<div class="callout" style="margin-top:28px"><b>Need this done for you?</b> Form 145 is free and Form 146 with bank paperwork is from ₹999 incl. GST. <a href="{L('get-started')}">Get a free check</a>.</div>
-<h2>More guides</h2><ul>{others}</ul>
+{faq_html}
+<div class="callout" style="margin-top:28px"><b>Need this done for you?</b> Form 145 is free and {price}. We check your case and your bank's checklist free before you pay.
+<div class="btn-row" style="margin-top:12px"><a class="btn btn-primary" href="{L('get-started')}">Get a free check</a><a class="btn btn-ghost" href="{wa}" target="_blank" rel="noopener">WhatsApp us</a></div></div>
+<h2>Related guides</h2><ul>{related}</ul>
+<p><a href="{L('guides')}">All {len(GUIDES)} guides →</a></p>
 <p class="muted small">General information, not advice for your specific situation. Rules change; we update these guides when they do.</p>
 </article><aside class="sticky-side">{lead_form(L, fid='gd')}</aside></div></section>"""
-        gp = dict(slug="guides/" + g["slug"], h1=g["h1"], desc=g["desc"])
+        gp = dict(slug="guides/" + g["slug"], h1=g["h1"], desc=g["desc"], date=g.get("date", "2026-11-25"))
+        sch = [b.article_schema(gp)] + ([b.faq_schema([(q, _re.sub(r"\{[a-z]+:[^}]+\}|\{[a-z_-]+\}", "", a)) for q, a in faqs])] if faqs else [])
         page(slug="guides/" + g["slug"], nav="guides", title=GUIDE_SEO.get(g["slug"], g["h1"]) + " | " + b.SITE_NAME, desc=g["desc"], h1=g["h1"], crumb="Guide",
-             crumbs=[("Guides", "guides")], body=body, schema=[b.article_schema(gp)], priority="0.7")
+             crumbs=[("Guides", "guides")], body=body, schema=sch, priority="0.7")
 
     # ---------------- FAQ ----------------
     page(slug="faq", nav="faq", title="Form 145 & Form 146 FAQ (15CA/15CB questions answered) | " + b.SITE_NAME,
