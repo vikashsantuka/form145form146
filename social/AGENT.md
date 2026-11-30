@@ -19,6 +19,11 @@ You run every Saturday. Your job: write next week's Facebook + Instagram posts (
 7. Write `posts.json` (see the header of `social/push-posts.js` for the shape; `source` = `agent:<date>` so a rerun never duplicates) and run `NRIF_INTAKE_KEY=<key> node social/push-posts.js posts.json "<one line on the week's theme>"`. This queues the posts as drafts and emails the approvers.
 8. Don't commit anything to the repository. Finish with a short summary: the 7 dates, titles, and anything you skipped.
 
+## If something fails
+
+- `fetch failed` / `ENOTFOUND` from node: run the node commands with `NODE_USE_ENV_PROXY=1` (and `NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` if that file exists).
+- To fix a post you already queued that is still a draft, send it again with the same `source` and `"replace": true`.
+
 ## Rules (strict)
 
 - **No unproven claims** until Rohit's proof arrives: never say "largest", "No. 1", "lowest fees", "cheapest", "registered with ITD / MCA / MSME / DGFT", client counts, or ratings.

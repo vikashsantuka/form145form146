@@ -248,9 +248,11 @@ const b64bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt
 async function intake(p: any) {
   // p: { scheduled_at, platforms?, kind?, title?, caption, link?, source?, image_png_base64? | image_jpeg_base64? }
   if (!p?.caption || !p?.scheduled_at) throw new Error("caption and scheduled_at required");
+  let replaceId: string | null = null;
   if (p.source) {
-    const { data: dup } = await db.from("nrif_social_posts").select("id").eq("source", p.source).limit(1);
-    if (dup?.length) return { skipped: "duplicate source", id: dup[0].id };
+    const { data: dup } = await db.from("nrif_social_posts").select("id,status").eq("source", p.source).limit(1);
+    if (dup?.length && !(p.replace && dup[0].status === "draft")) return { skipped: "duplicate source", id: dup[0].id };
+    if (dup?.length) replaceId = dup[0].id;
   }
   let image_url: string | null = null;
   const b64 = p.image_jpeg_base64 || p.image_png_base64;
@@ -261,10 +263,12 @@ async function intake(p: any) {
     if (up.error) throw up.error;
     image_url = db.storage.from("nrif-social").getPublicUrl(path).data.publicUrl;
   }
-  const { data, error } = await db.from("nrif_social_posts").insert({
+  const row = {
     scheduled_at: p.scheduled_at, platforms: p.platforms ?? ["facebook", "instagram"], kind: p.kind ?? (image_url ? "image" : "text"),
     title: p.title ?? null, caption: p.caption, link: p.link ?? null, source: p.source ?? null, image_url, status: "draft",
-  }).select("id").single();
+  };
+  const { data, error } = replaceId ? await db.from("nrif_social_posts").update(row).eq("id", replaceId).select("id").single()
+    : await db.from("nrif_social_posts").insert(row).select("id").single();
   if (error) throw error;
   return { id: data.id, image_url };
 }
