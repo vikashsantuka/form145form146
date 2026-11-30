@@ -47,11 +47,23 @@ aside h2 { font:800 1.2rem var(--display); margin:0 0 4px; }
 .kv b { color:var(--ink); font-weight:500; }
 .row-actions { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
 .msg { margin-top:10px; font-size:13px; }
+.feed { margin-top:14px; border-top:1px solid var(--line); padding-top:6px; }
+.feed div { font-size:12px; color:var(--muted); padding:3px 0; }
+.feed b { color:var(--ink); font-weight:600; }
+.ai { background:var(--tint); border-radius:8px; padding:10px; font-size:13px; white-space:pre-wrap; }
+.posts { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:14px; }
+.post { background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.post img { width:100%; aspect-ratio:1; object-fit:cover; background:var(--tint); display:block; }
+.post .pb { padding:12px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.post textarea { min-height:160px; font-size:13px; }
+.post .st { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; }
+.st.draft { color:var(--accent); } .st.approved, .st.published { color:var(--ok); } .st.failed, .st.rejected { color:var(--bad); }
+.tabsel { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset; }
 .empty { padding:40px; text-align:center; color:var(--muted); }
 </style>
 </head>
 <body>
-<header><h1>NRIF Lead Desk</h1><span class="kv">Form145Form146.com</span><span class="sp"></span><span id="who" class="kv"></span><button id="add" hidden>+ Add lead</button><button id="csv" hidden>Export CSV</button><button id="out" hidden>Sign out</button></header>
+<header><h1>NRIF Lead Desk</h1><span class="kv">Form145Form146.com</span><span class="sp"></span><span id="who" class="kv"></span><button id="leadsTab" hidden>Leads</button><button id="socialTab" hidden>Social</button><button id="add" hidden>+ Add lead</button><button id="teamBtn" hidden>Team</button><button id="csv" hidden>Export CSV</button><button id="out" hidden>Sign out</button></header>
 <main>
   <section id="login" class="login">
     <h2 style="margin-top:0;font-family:var(--display)">Sign in</h2>
@@ -71,6 +83,12 @@ aside h2 { font:800 1.2rem var(--display); margin:0 0 4px; }
     </div>
     <div class="tablewrap"><table><thead><tr><th>Created</th><th>Name</th><th>Stage</th><th>Purpose</th><th>Amount</th><th>Country</th><th>Bank</th><th>Phone</th><th>Owner</th><th>Follow-up</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No leads match. New website enquiries appear here automatically.</div></div>
   </section>
+  <section id="social" hidden>
+    <div class="tools"><select id="sFilter" aria-label="Show"><option value="upcoming">Waiting for approval and scheduled</option><option value="published">Published and failed</option><option value="all">All</option></select>
+      <button id="approveAll" class="primary">Approve all drafts shown</button><span id="smsg" class="kv" style="align-self:center"></span></div>
+    <p class="kv" style="margin:0 0 12px">The social agent writes next week's posts every Saturday. Edit the text or time, then approve. Approved posts go out on Facebook and Instagram at their time; drafts never post.</p>
+    <div class="posts" id="posts"></div><div id="sempty" class="empty" hidden>No posts here yet. The next batch arrives on Saturday.</div>
+  </section>
 </main>
 <aside id="drawer" hidden></aside>
 <script src="/assets/config.js"></script>
@@ -82,7 +100,7 @@ const STAGES = [
 const PURPOSES = ["Property sale proceeds","Rental income","Inheritance","NRO balance / FD interest","Shares, mutual funds, dividends","Gift or family maintenance","Business payment to overseas vendor","Other"];
 const C = window.NRIF_CONFIG;
 const sb = supabase.createClient(C.supabaseUrl, C.supabaseKey);
-let leads = [], stageFilter = "", current = null;
+let leads = [], staff = [], stageFilter = "", current = null, me = null;
 const $ = id => document.getElementById(id);
 const esc = s => (s ?? "").toString().replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const stageName = s => (STAGES.find(x => x[0] === s) || [s, s])[1];
@@ -105,13 +123,74 @@ async function boot() {
   if (!session) return;
   const { data, error } = await sb.from("nrif_leads").select("*").order("created_at", { ascending: false }).limit(2000);
   if (error) { $("lmsg").textContent = "Signed in, but this account is not on the team list yet. Ask the admin to add " + session.user.email + "."; return; }
-  $("login").hidden = true; $("app").hidden = false; ["add","csv","out"].forEach(i => $(i).hidden = false);
+  $("login").hidden = true; $("app").hidden = false; ["add","csv","out","leadsTab","socialTab"].forEach(i => $(i).hidden = false);
   $("who").textContent = session.user.email;
   leads = data;
+  staff = (await sb.from("nrif_staff").select("*").order("name")).data || [];
+  me = staff.find(s => s.email.toLowerCase() === session.user.email.toLowerCase());
+  $("teamBtn").hidden = !(me && me.role === "admin");
   const owners = [...new Set(leads.map(l => l.owner).filter(Boolean))].sort();
   $("fOwner").innerHTML = '<option value="">Any owner</option>' + owners.map(o => `<option>${esc(o)}</option>`).join("");
   draw();
+  showTab(location.hash === "#social" ? "social" : "leads");
 }
+
+function showTab(t) {
+  $("app").hidden = t !== "leads"; $("social").hidden = t !== "social";
+  $("leadsTab").classList.toggle("tabsel", t === "leads"); $("socialTab").classList.toggle("tabsel", t === "social");
+  ["add","csv"].forEach(i => $(i).hidden = t !== "leads");
+  history.replaceState(null, "", t === "social" ? "#social" : location.pathname);
+  if (t === "social") loadPosts();
+}
+$("leadsTab").onclick = () => showTab("leads");
+$("socialTab").onclick = () => showTab("social");
+
+let posts = [];
+const toLocalInput = iso => { const d = new Date(iso); const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0,16); };
+async function loadPosts() {
+  const f = $("sFilter").value;
+  let q = sb.from("nrif_social_posts").select("*").order("scheduled_at", { ascending: f !== "published" }).limit(200);
+  if (f === "upcoming") q = q.in("status", ["draft","approved","publishing"]);
+  if (f === "published") q = q.in("status", ["published","failed","rejected"]);
+  const { data, error } = await q;
+  if (error) { $("smsg").textContent = error.message; return; }
+  posts = data || [];
+  $("sempty").hidden = posts.length > 0;
+  $("posts").innerHTML = posts.map(p => {
+    const editable = ["draft","approved","failed"].includes(p.status);
+    return `<div class="post" data-id="${p.id}">${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy">` : ""}<div class="pb">
+      <div style="display:flex;justify-content:space-between;gap:8px"><span class="st ${p.status}">${p.status}</span><span class="kv">${esc((p.platforms||[]).join(" + "))}</span></div>
+      <b>${esc(p.title || "")}</b>
+      ${editable ? `<input type="datetime-local" data-k="scheduled_at" value="${toLocalInput(p.scheduled_at)}"><textarea data-k="caption">${esc(p.caption)}</textarea>`
+                 : `<div class="kv">${new Date(p.scheduled_at).toLocaleString("en-IN")}</div><div class="kv" style="white-space:pre-wrap">${esc(p.caption)}</div>`}
+      ${p.link ? `<a class="kv" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link.replace(/\?.*/, ""))}</a>` : ""}
+      ${p.error ? `<div class="kv" style="color:var(--bad)">${esc(p.error)}</div>` : ""}
+      ${p.status === "published" && p.fb_post_id ? `<a class="kv" href="https://www.facebook.com/${esc(p.fb_post_id)}" target="_blank" rel="noopener">View on Facebook</a>` : ""}
+      ${editable ? `<div class="row-actions" style="margin:auto 0 0">${p.status !== "approved" ? `<button class="primary" data-a="approve">Approve</button>` : `<button data-a="unapprove">Back to draft</button>`}<button data-a="save">Save edits</button>${p.status === "draft" ? `<button data-a="reject">Reject</button>` : ""}</div>` : ""}
+    </div></div>`;
+  }).join("");
+  $("posts").querySelectorAll("button[data-a]").forEach(b => b.onclick = () => postAction(b.closest(".post").dataset.id, b.dataset.a));
+}
+async function postAction(id, a) {
+  const card = $("posts").querySelector(`[data-id="${id}"]`);
+  const patch = {};
+  const cap = card.querySelector('[data-k="caption"]'), when = card.querySelector('[data-k="scheduled_at"]');
+  if (cap) patch.caption = cap.value;
+  if (when && when.value) patch.scheduled_at = new Date(when.value).toISOString();
+  if (a === "approve") Object.assign(patch, { status: "approved", approved_by: $("who").textContent, approved_at: new Date().toISOString(), error: null });
+  if (a === "unapprove") Object.assign(patch, { status: "draft", approved_by: null, approved_at: null });
+  if (a === "reject") patch.status = "rejected";
+  const r = await sb.from("nrif_social_posts").update(patch).eq("id", id);
+  $("smsg").textContent = r.error ? r.error.message : (a === "approve" ? "Approved." : a === "reject" ? "Rejected." : "Saved.");
+  loadPosts();
+}
+$("sFilter").addEventListener("input", loadPosts);
+$("approveAll").onclick = async () => {
+  const ids = posts.filter(p => p.status === "draft").map(p => p.id);
+  if (!ids.length) { $("smsg").textContent = "No drafts to approve."; return; }
+  for (const id of ids) await postAction(id, "approve");
+  $("smsg").textContent = `Approved ${ids.length} posts.`;
+};
 
 function filtered() {
   const q = $("q").value.toLowerCase(), t = $("fType").value, o = $("fOwner").value, due = $("fDue").checked;
@@ -140,7 +219,7 @@ function open(l) {
   const isNew = !l;
   const wa = (current.phone || "").replace(/[^0-9]/g, "");
   const d = $("drawer");
-  d.hidden = false;
+  d.hidden = false; d.style.width = "";
   d.innerHTML = `
     <div style="display:flex;justify-content:space-between;gap:10px"><h2>${isNew ? "New lead" : esc(current.name)}</h2><button id="x">Close</button></div>
     ${isNew ? "" : `<div class="kv">Created ${new Date(current.created_at).toLocaleString("en-IN")} · from <b>${esc(current.source_page||"")}</b>${current.utm_campaign?` · campaign <b>${esc(current.utm_campaign)}</b>`:""}</div>
@@ -155,25 +234,63 @@ function open(l) {
       <div><label>Bank</label><input id="d_bank" value="${esc(current.bank)}"></div>
       <div><label>Lead type</label><select id="d_lead_type">${["nri","business","bank_partner","other"].map(t=>`<option ${t===current.lead_type?"selected":""}>${t}</option>`).join("")}</select></div>
       <div><label>Stage</label><select id="d_stage">${STAGES.map(([k,n])=>`<option value="${k}" ${k===current.stage?"selected":""}>${n}</option>`).join("")}</select></div>
-      <div><label>Owner</label><input id="d_owner" value="${esc(current.owner)}" placeholder="e.g. Priya"></div>
+      <div><label>Owner</label><select id="d_owner_email"><option value="">Auto-assign</option>${staff.filter(s=>s.active).map(s=>`<option value="${esc(s.email)}" ${s.email===current.owner_email?"selected":""}>${esc(s.name||s.email)}</option>`).join("")}${current.owner && !staff.some(s=>s.email===current.owner_email) ? `<option value="" selected>${esc(current.owner)}</option>` : ""}</select></div>
       <div><label>Next follow-up</label><input id="d_next_follow_up" type="date" value="${esc(current.next_follow_up)}"></div>
       <div><label>Channel</label><select id="d_channel">${["direct","bank","referral","social","manual"].map(t=>`<option ${t===current.channel?"selected":""}>${t}</option>`).join("")}</select></div>
       <div><label>Fee quoted (₹)</label><input id="d_fee_quoted" type="number" value="${esc(current.fee_quoted)}"></div>
       <div><label>Remittance amount (₹)</label><input id="d_remittance_amount_inr" type="number" value="${esc(current.remittance_amount_inr)}"></div>
     </div>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="d_auto_email_opt_out" style="width:auto" ${current.auto_email_opt_out?"checked":""}> Stop automatic emails to this client (they replied STOP)</label>
+    ${current.ai_suggestion ? `<label>Agent's suggested next step (a person sends any reply)</label><div class="ai">${esc(current.ai_suggestion)}</div>` : ""}
     <label>Customer message</label><div class="kv" style="white-space:pre-wrap">${esc(current.message) || "—"}</div>
     <label>Notes (add a line, it is time-stamped)</label><textarea id="d_note" placeholder="Called, asked for sale deed and TDS certificate…"></textarea>
     <div class="kv" style="white-space:pre-wrap;margin-top:6px">${esc(current.notes)}</div>
     <div class="row-actions"><button class="primary" id="save">${isNew ? "Add lead" : "Save"}</button></div>
-    <div class="msg" id="dmsg"></div>`;
+    <div class="msg" id="dmsg"></div>
+    ${isNew ? "" : `<div class="feed" id="feed"><div>Loading agent activity…</div></div>`}`;
+  if (!isNew) loadFeed(current.id);
   $("x").onclick = () => d.hidden = true;
   $("save").onclick = save;
 }
 
+const EVENT = { assigned: "Assigned", owner_alert: "Owner alerted", client_ack: "Client acknowledgement emailed", owner_reminder: "Owner reminded (2 hours, not contacted)",
+  escalation: "Escalated to admin", client_doc_reminder: "Document reminder emailed to client", needs_call: "Needs a call: 3 reminders, no documents" };
+async function loadFeed(id) {
+  const { data } = await sb.from("nrif_lead_events").select("*").eq("lead_id", id).order("at", { ascending: false }).limit(50);
+  const el = $("feed"); if (!el) return;
+  el.innerHTML = `<label style="margin-top:0">Agent activity</label>` + ((data || []).map(e => `<div>${new Date(e.at).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})} · <b>${esc(EVENT[e.kind] || e.kind)}</b>${e.detail && e.detail.n ? " #" + e.detail.n : ""}${e.detail && e.detail.owner ? " to " + esc(e.detail.owner) : ""}</div>`).join("") || "<div>No automatic actions yet.</div>");
+}
+
+function openTeam() {
+  const d = $("drawer"); d.hidden = false;
+  const row = s => `<tr><td><input value="${esc(s.name)}" data-k="name"></td><td><input value="${esc(s.email)}" data-k="email" ${s.email?"disabled":""}></td><td><input value="${esc(s.phone)}" data-k="phone"></td>
+    <td><select data-k="role">${["admin","agent","viewer"].map(r=>`<option ${r===s.role?"selected":""}>${r}</option>`).join("")}</select></td>
+    <td><input type="checkbox" data-k="takes_leads" ${s.takes_leads!==false?"checked":""} style="width:auto"></td><td><input type="checkbox" data-k="takes_bank_leads" ${s.takes_bank_leads?"checked":""} style="width:auto"></td><td><input type="checkbox" data-k="active" ${s.active!==false?"checked":""} style="width:auto"></td></tr>`;
+  d.style.width = "min(860px,100%)";
+  d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h2>Team</h2><button id="x">Close</button></div>
+    <p class="kv">New leads go round robin to active members with "Gets leads" ticked. Bank-partner leads go to "Bank leads". Each member signs in to this page with their email.</p>
+    <div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Gets leads</th><th>Bank leads</th><th>Active</th></tr></thead><tbody id="trows">${staff.map(row).join("")}${row({role:"agent"})}</tbody></table></div>
+    <div class="row-actions"><button class="primary" id="tsave">Save team</button></div><div class="msg" id="tmsg"></div>`;
+  $("x").onclick = () => { d.hidden = true; d.style.width = ""; };
+  $("tsave").onclick = async () => {
+    const rows = [...$("trows").querySelectorAll("tr")].map(tr => Object.fromEntries([...tr.querySelectorAll("[data-k]")].map(i => [i.dataset.k, i.type === "checkbox" ? i.checked : (i.value.trim() || null)])))
+      .filter(r => r.email);
+    rows.forEach(r => r.email = r.email.toLowerCase());
+    const r = await sb.from("nrif_staff").upsert(rows, { onConflict: "email" });
+    if (r.error) { $("tmsg").textContent = r.error.message; return; }
+    staff = (await sb.from("nrif_staff").select("*").order("name")).data || [];
+    $("tmsg").textContent = "Saved."; openTeam();
+  };
+}
+$("teamBtn").onclick = openTeam;
+
 async function save() {
   const f = k => { const v = $("d_" + k).value.trim(); return v === "" ? null : v; };
   const row = {};
-  ["name","phone","email","country","purpose","amount_band","bank","lead_type","stage","owner","next_follow_up","channel","fee_quoted","remittance_amount_inr"].forEach(k => row[k] = f(k));
+  ["name","phone","email","country","purpose","amount_band","bank","lead_type","stage","owner_email","next_follow_up","channel","fee_quoted","remittance_amount_inr"].forEach(k => row[k] = f(k));
+  const st = staff.find(s => s.email === row.owner_email);
+  if (st) row.owner = st.name || st.email; else if (!current.id) { delete row.owner_email; } else { delete row.owner_email; }
+  row.auto_email_opt_out = $("d_auto_email_opt_out").checked;
   if (!row.name) { $("dmsg").textContent = "Name is required."; return; }
   const note = $("d_note").value.trim();
   if (note) row.notes = `[${new Date().toLocaleString("en-IN")} · ${$("who").textContent}] ${note}` + (current.notes ? "\n" + current.notes : "");

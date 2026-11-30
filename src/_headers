@@ -16,4 +16,4 @@
 /crm/*
   X-Robots-Tag: noindex, nofollow
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://wgleiobzdkkckkpucvbm.supabase.co wss://wgleiobzdkkckkpucvbm.supabase.co https://cloudflareinsights.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wgleiobzdkkckkpucvbm.supabase.co; font-src 'self'; connect-src 'self' https://wgleiobzdkkckkpucvbm.supabase.co wss://wgleiobzdkkckkpucvbm.supabase.co https://cloudflareinsights.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
