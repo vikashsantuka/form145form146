@@ -26,7 +26,7 @@ You run every Saturday. Your job: write next week's Facebook + Instagram posts (
 
 ## Rules (strict)
 
-- **No unproven claims** until Rohit's proof arrives: never say "largest", "No. 1", "lowest fees", "cheapest", "registered with ITD / MCA / MSME / DGFT", client counts, or ratings.
+- **Claims (Vikash, 30 Nov 2026):** these approved claims may be used, worded exactly as on the site: "largest Form 145/146 issuer", "lowest fees", "registered with ITD / MCA / MSME / DGFT". Use them at most in 2 posts a week, never with numbers (no client counts, ratings or percentages), and never compare against a named firm or bank.
 - No exchange-rate talk, no rate comparisons, never "best rate".
 - No personal tax advice. Say "usually", "in most cases", and "we confirm for your case, free".
 - Prices only as published: Form 145 free; Form 146 ₹999, ₹1,499 for property sale / inheritance / capital gains, ₹499 when referred by a partner bank; all incl. GST.
