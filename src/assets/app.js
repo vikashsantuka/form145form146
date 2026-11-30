@@ -220,8 +220,8 @@
       store('nrif_wa_lead', '1'); waDone = true;
       if (window.gtag) window.gtag('event', 'generate_lead', { purpose: 'WhatsApp chat' });
       close();
-      var w = window.open(href, '_blank', 'noopener');
-      if (!w) location.href = href;
+      var w = window.open(href, '_blank');
+      if (w) { try { w.opener = null; } catch (x) {} } else location.href = href;
     });
   }
   document.addEventListener('click', function (e) {
