@@ -11,6 +11,32 @@
 - [FAQ]({{DOMAIN}}/faq/)
 - [Get started / contact]({{DOMAIN}}/get-started/)
 
+## Guides
+- [15CA and 15CB are now Form 145 and Form 146: what changed in 2026]({{DOMAIN}}/guides/15ca-15cb-replaced-by-form-145-146/)
+- [How NRIs repatriate money from India in 2026: step by step]({{DOMAIN}}/guides/how-nris-repatriate-money-from-india/)
+- [Do I need Form 146? When the CA certificate is required]({{DOMAIN}}/guides/do-i-need-form-146/)
+- [Selling property in India as an NRI: getting the sale proceeds abroad]({{DOMAIN}}/guides/nri-property-sale-repatriation/)
+- [NRO vs NRE: which account to use for repatriation]({{DOMAIN}}/guides/nro-vs-nre-repatriation/)
+- [Why banks reject NRI remittances: 7 common Form 145/146 mistakes]({{DOMAIN}}/guides/why-banks-reject-remittances/)
+- [Is inherited money taxable for NRIs? How to repatriate an inheritance]({{DOMAIN}}/guides/repatriate-inheritance-nri/)
+- [The USD 1 million NRO repatriation limit explained]({{DOMAIN}}/guides/usd-1-million-repatriation-limit/)
+- [NRO to NRE transfer: rules, limits, documents and Form 145/146]({{DOMAIN}}/guides/nro-to-nre-transfer/)
+- [How to file Form 145 (formerly 15CA) online: step by step]({{DOMAIN}}/guides/how-to-file-form-145-online/)
+- [15CA 15CB charges in 2026: what Form 145 and 146 should cost]({{DOMAIN}}/guides/15ca-15cb-charges/)
+- [TDS on NRI property sale in 2026: rates, lower TDS and refunds]({{DOMAIN}}/guides/tds-on-nri-property-sale/)
+- [Lower TDS certificate for NRIs: cut TDS before you sell]({{DOMAIN}}/guides/lower-tds-certificate-nri/)
+- [RBI purpose codes for outward remittance: which code NRIs should use]({{DOMAIN}}/guides/purpose-codes-for-remittance/)
+- [LRS vs the NRO USD 1 million limit: which one applies to you?]({{DOMAIN}}/guides/lrs-vs-nro-usd-1-million-limit/)
+- [Documents required for Form 145 and Form 146: a checklist by purpose]({{DOMAIN}}/guides/documents-required-form-145-146/)
+- [DTAA, TRC and Form 10F: how NRIs pay less tax on money sent abroad]({{DOMAIN}}/guides/dtaa-trc-form-10f-nri/)
+- [Selling inherited property in India as an NRI: tax, TDS and getting the money out]({{DOMAIN}}/guides/sell-inherited-property-nri/)
+- [Selling shares and mutual funds as an NRI: capital gains tax and repatriation]({{DOMAIN}}/guides/nri-shares-mutual-funds-repatriation/)
+- [Pension, EPF and PPF: how NRIs get retirement money out of India]({{DOMAIN}}/guides/repatriate-pension-pf-nri/)
+- [Gifting money from parents in India to an NRI child: tax, LRS and the forms]({{DOMAIN}}/guides/gift-from-parents-to-nri/)
+- [OCI and foreign citizens of Indian origin: can you repatriate money from India?]({{DOMAIN}}/guides/oci-foreign-citizen-repatriation/)
+- [NRI TDS refund: how to get back excess tax deducted in India]({{DOMAIN}}/guides/nri-tds-refund/)
+- [Form 145 and Form 146 for businesses paying foreign vendors]({{DOMAIN}}/guides/form-145-146-foreign-vendor-payments/)
+
 ## Facts
 - NRIs can repatriate up to USD 1 million per financial year from NRO balances after tax.
 - NRE/FCNR balances are freely repatriable and usually need no Form 145/146.
