@@ -366,6 +366,16 @@ for _g in MORE_GUIDES:
     GUIDE_SEO[_g["slug"]] = _g["seo"]
 GUIDES = GUIDES + MORE_GUIDES
 
+# ---- Batch 3 guides, extra countries and city pages (1 Dec 2026) ----
+from guides_batch3 import BATCH3_GUIDES, BATCH3_COMPLEX  # noqa: E402
+from locations import EXTRA_COUNTRIES, register_locations  # noqa: E402
+for _g in BATCH3_GUIDES:
+    _g.setdefault("date", "2026-12-01")
+    GUIDE_SEO[_g["slug"]] = _g["seo"]
+GUIDES = GUIDES + BATCH3_GUIDES
+COMPLEX_SLUGS = COMPLEX_SLUGS | BATCH3_COMPLEX
+COUNTRIES = COUNTRIES + EXTRA_COUNTRIES
+
 
 def lead_form(L, heading="Get your Form 145 and Form 146", sub="Free check of what your bank needs. A specialist calls or WhatsApps you within one working day.",
               purpose="", lead_type="nri", fid="lead", show_bank=True, extra="", download=False, button="Get my free check", short=False):
@@ -1015,6 +1025,7 @@ TIME_FIELDS = """<div><label for="{fid}-tz">Your time zone</label><select id="{f
 
 def register_extra(b):
     page = b.page
+    register_locations(b, page, lead_form, faq_block, cta_band, cert_mock)
 
     page(slug="talk-to-ca", title="Talk to a CA about Form 145/146: free 10-minute call",
          desc="Book a free 10-minute call with a Chartered Accountant about Form 145, Form 146 or repatriating money from India, at a time that suits your time zone.",
