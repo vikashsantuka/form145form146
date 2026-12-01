@@ -238,7 +238,7 @@ def footer_html(L, A):
     countries = [(f"Send money to {x['name']}", "send-money-from-india-to/" + x["slug"]) for x in c.COUNTRIES[:6]]
     quick = [("Talk to a CA", "talk-to-ca"), ("Request a callback", "talk-to-ca#callback"), ("Ask a question", "ask-a-question"), ("Download sample certificate", "downloads#sample"),
              ("Download RDF", "downloads#rdf"), ("Bank forms", "bank-forms"), ("Open NRE / NRO account", "open-nri-account"), ("Best rate in your bank", "bank-rate-assistance")]
-    company = [("About " + BRAND, "about"), ("For banks", "bank-partners"), ("Guides", "guides"), ("FAQ", "faq"), ("Contact", "get-started"),
+    company = [("About " + BRAND, "about"), ("For banks", "bank-partners"), ("Guides", "guides"), ("Offices and cities", "form-145-146-in"), ("FAQ", "faq"), ("Contact", "get-started"),
                ("Privacy", "privacy"), ("Terms", "terms"), ("Refunds", "refund-policy"), ("Disclaimer", "disclaimer")]
     A_LOGO, A_LOGO2 = A("assets/nri-foundation-logo.png"), A("assets/nri-foundation-logo@2x.png")
     social_html = ('<p class="small">' + " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL.items() if u) + "</p>") if any(SOCIAL.values()) else ""
