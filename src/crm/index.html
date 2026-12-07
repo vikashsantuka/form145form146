@@ -61,10 +61,41 @@ aside h2 { font:800 1.2rem var(--display); margin:0 0 4px; }
 .st.draft { color:var(--accent); } .st.approved, .st.published { color:var(--ok); } .st.failed, .st.rejected { color:var(--bad); }
 .tabsel { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset; }
 .empty { padding:40px; text-align:center; color:var(--muted); }
+/* Growth tab: a bright weekly report card, one colour per channel. */
+.g { --red:#e0322b; --orange:#f08a1c; --amber:#e8b100; --green:#1f9d5b; --blue:#2463eb; --purple:#7c3aed; --pink:#e0438f; }
+@media (prefers-color-scheme: dark) { .g { --red:#ff6b61; --orange:#ffa94d; --amber:#ffd43b; --green:#4cd38a; --blue:#6f9bff; --purple:#b392ff; --pink:#ff7ab8; } }
+.g-hero { border-radius:16px; padding:22px; color:#fff; background:linear-gradient(120deg,#12355f 0%,#7c3aed 55%,#e0438f 100%); margin-bottom:14px; }
+.g-hero h2 { font:800 clamp(1.3rem,3vw,1.9rem)/1.15 var(--display); margin:4px 0 8px; max-width:30ch; }
+.g-hero p { margin:0; max-width:70ch; opacity:.92; }
+.g-hero .wk { font-weight:700; opacity:.85; }
+.g-hero select { width:auto; margin-top:12px; background:rgba(255,255,255,.15); color:#fff; border-color:rgba(255,255,255,.35); }
+.g-hero select option { color:#000; }
+.g-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.g-kpi { border-radius:14px; padding:14px; background:var(--surface); border:1px solid var(--line); border-top:6px solid var(--c); }
+.g-kpi b { display:block; font:800 2.1rem/1.1 var(--display); color:var(--c); font-variant-numeric:tabular-nums; }
+.g-kpi span { font-weight:700; } .g-kpi small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+.g-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:14px; margin-bottom:14px; }
+.g-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; min-width:0; }
+.g-card h3 { font:800 1.05rem var(--display); margin:0 0 4px; }
+.g-card .why { color:var(--muted); font-size:13px; margin:0 0 12px; }
+.g-verdict { display:grid; gap:8px; }
+.g-verdict div { display:grid; grid-template-columns:auto 1fr; gap:4px 10px; align-items:start; padding:10px; border-radius:10px; background:color-mix(in srgb,var(--c) 10%,transparent); }
+.g-verdict em { font-style:normal; font-weight:800; font-size:12px; color:#fff; background:var(--c); border-radius:999px; padding:2px 10px; white-space:nowrap; }
+.g-verdict b { font-weight:700; } .g-verdict small { grid-column:2; color:var(--muted); }
+.g-bar { display:grid; grid-template-columns:minmax(110px,38%) 1fr 3ch; gap:8px; align-items:center; margin:7px 0; font-size:13px; }
+.g-bar i { display:block; height:16px; border-radius:8px; background:var(--c); min-width:4px; }
+.g-bar s { text-decoration:none; text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+.g-top td:last-child, .g-top th:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.g-top td { white-space:normal; }
+.g-list { margin:0; padding:0; list-style:none; counter-reset:n; }
+.g-list li { position:relative; padding:8px 0 8px 36px; border-bottom:1px solid var(--line); counter-increment:n; }
+.g-list li:last-child { border-bottom:0; }
+.g-list li::before { content:counter(n); position:absolute; left:0; top:7px; width:24px; height:24px; border-radius:50%; background:var(--c); color:#fff; font-weight:800; font-size:12px; display:grid; place-items:center; }
+.g-live { font-size:12px; color:var(--muted); }
 </style>
 </head>
 <body>
-<header><h1>NRIF Lead Desk</h1><span class="kv">Form145Form146.com</span><span class="sp"></span><span id="who" class="kv"></span><button id="leadsTab" hidden>Leads</button><button id="socialTab" hidden>Social</button><button id="add" hidden>+ Add lead</button><button id="teamBtn" hidden>Team</button><button id="csv" hidden>Export CSV</button><button id="out" hidden>Sign out</button></header>
+<header><h1>NRIF Lead Desk</h1><span class="kv">Form145Form146.com</span><span class="sp"></span><span id="who" class="kv"></span><button id="leadsTab" hidden>Leads</button><button id="socialTab" hidden>Social</button><button id="growthTab" hidden>Growth</button><button id="add" hidden>+ Add lead</button><button id="teamBtn" hidden>Team</button><button id="csv" hidden>Export CSV</button><button id="out" hidden>Sign out</button></header>
 <main>
   <section id="login" class="login">
     <h2 style="margin-top:0;font-family:var(--display)">Sign in</h2>
@@ -89,6 +120,24 @@ aside h2 { font:800 1.2rem var(--display); margin:0 0 4px; }
       <button id="approveAll" class="primary">Approve all drafts shown</button><span id="smsg" class="kv" style="align-self:center"></span></div>
     <p class="kv" style="margin:0 0 12px">The social agent writes next week's posts every Saturday. Edit the text or time, then approve. Approved posts go out on Facebook and Instagram at their time; drafts never post.</p>
     <div class="posts" id="posts"></div><div id="sempty" class="empty" hidden>No posts here yet. The next batch arrives on Saturday.</div>
+  </section>
+  <section id="growth" class="g" hidden>
+    <div class="g-hero"><div class="wk" id="gWeek">Weekly growth report</div><h2 id="gHead">Loading…</h2><p id="gSum"></p>
+      <select id="gPick" aria-label="Choose week" hidden></select></div>
+    <div class="g-kpis" id="gKpis"></div>
+    <div class="g-grid">
+      <div class="g-card"><h3>How each channel is doing</h3><p class="why">Our read of the week, compared with what is normal for a new account.</p><div class="g-verdict" id="gVerdict"></div></div>
+      <div class="g-card"><h3>Views by topic</h3><p class="why">YouTube and Quora views added together. Tells us which subjects NRIs care about.</p><div id="gTopics"></div></div>
+    </div>
+    <div class="g-grid">
+      <div class="g-card"><h3>Best performers</h3><p class="why">The posts and videos with the most views so far.</p><div class="tablewrap"><table class="g-top"><thead><tr><th>Post or video</th><th>Channel</th><th>Views</th></tr></thead><tbody id="gTop"></tbody></table></div></div>
+      <div class="g-card"><h3>Live from the CRM</h3><p class="why">These update every time you open this tab.</p><div class="g-kpis" id="gLive" style="margin:0"></div><p class="g-live">Inquiries count from 7 Dec 2026. Earlier entries were team tests.</p></div>
+    </div>
+    <div class="g-grid">
+      <div class="g-card" style="--c:var(--green)"><h3>What we learned</h3><ol class="g-list" id="gLearn"></ol></div>
+      <div class="g-card" style="--c:var(--orange)"><h3>What we'll do next</h3><ol class="g-list" id="gNext"></ol></div>
+    </div>
+    <p class="g-live" id="gUpd"></p>
   </section>
 </main>
 <aside id="drawer" hidden></aside>
@@ -124,7 +173,7 @@ async function boot() {
   if (!session) return;
   const { data, error } = await sb.from("nrif_leads").select("*").order("created_at", { ascending: false }).limit(2000);
   if (error) { $("lmsg").textContent = "Signed in, but this account is not on the team list yet. Ask the admin to add " + session.user.email + "."; return; }
-  $("login").hidden = true; $("app").hidden = false; ["add","csv","out","leadsTab","socialTab"].forEach(i => $(i).hidden = false);
+  $("login").hidden = true; $("app").hidden = false; ["add","csv","out","leadsTab","socialTab","growthTab"].forEach(i => $(i).hidden = false);
   $("who").textContent = session.user.email;
   leads = data;
   staff = (await sb.from("nrif_staff").select("*").order("name")).data || [];
@@ -133,15 +182,54 @@ async function boot() {
   const owners = [...new Set(leads.map(l => l.owner).filter(Boolean))].sort();
   $("fOwner").innerHTML = '<option value="">Any owner</option>' + owners.map(o => `<option>${esc(o)}</option>`).join("");
   draw();
-  showTab(location.hash === "#social" ? "social" : "leads");
+  showTab(["#social","#growth"].includes(location.hash) ? location.hash.slice(1) : "leads");
 }
 
 function showTab(t) {
-  $("app").hidden = t !== "leads"; $("social").hidden = t !== "social";
-  $("leadsTab").classList.toggle("tabsel", t === "leads"); $("socialTab").classList.toggle("tabsel", t === "social");
+  $("app").hidden = t !== "leads"; $("social").hidden = t !== "social"; $("growth").hidden = t !== "growth";
+  ["leads","social","growth"].forEach(x => $(x + "Tab").classList.toggle("tabsel", t === x));
   ["add","csv"].forEach(i => $(i).hidden = t !== "leads");
-  history.replaceState(null, "", t === "social" ? "#social" : location.pathname);
+  history.replaceState(null, "", t === "leads" ? location.pathname : "#" + t);
   if (t === "social") loadPosts();
+  if (t === "growth") loadGrowth();
+}
+$("growthTab").onclick = () => showTab("growth");
+
+const GC = { red:"var(--red)", orange:"var(--orange)", amber:"var(--amber)", green:"var(--green)", blue:"var(--blue)", purple:"var(--purple)", pink:"var(--pink)" };
+const TOPIC_COLORS = ["var(--purple)","var(--blue)","var(--red)","var(--orange)","var(--pink)","var(--green)","var(--amber)"];
+const nf = n => (+n || 0).toLocaleString("en-IN");
+let weeks = [];
+async function loadGrowth() {
+  const { data, error } = await sb.from("nrif_growth_weeks").select("*").order("week_start", { ascending: false });
+  if (error || !data || !data.length) { $("gHead").textContent = error ? "Couldn't load the growth report." : "The first weekly report isn't in yet."; $("gSum").textContent = error ? error.message : ""; }
+  else {
+    weeks = data;
+    $("gPick").hidden = weeks.length < 2;
+    $("gPick").innerHTML = weeks.map((w, i) => `<option value="${i}">${esc(w.label)}</option>`).join("");
+    drawWeek(weeks[0]);
+  }
+  loadLive();
+}
+$("gPick").onchange = () => drawWeek(weeks[+$("gPick").value]);
+function drawWeek(w) {
+  const d = w.data || {};
+  $("gWeek").textContent = w.label; $("gHead").textContent = d.headline || ""; $("gSum").textContent = d.summary || "";
+  $("gKpis").innerHTML = (d.kpis || []).map(k => `<div class="g-kpi" style="--c:${GC[k.color] || "var(--blue)"}"><b>${nf(k.value)}</b><span>${esc(k.label)}</span><small>${esc(k.sub)}</small></div>`).join("");
+  $("gVerdict").innerHTML = (d.verdict || []).map(v => `<div style="--c:${GC[v.color] || "var(--blue)"}"><em>${esc(v.grade)}</em><b>${esc(v.channel)}</b><small>${esc(v.note)}</small></div>`).join("");
+  const max = Math.max(1, ...(d.topics || []).map(t => +t.views));
+  $("gTopics").innerHTML = (d.topics || []).map((t, i) => `<div class="g-bar" style="--c:${TOPIC_COLORS[i % TOPIC_COLORS.length]}"><span>${esc(t.topic)}</span><i style="width:${(+t.views / max * 100).toFixed(1)}%"></i><s>${nf(t.views)}</s></div>`).join("");
+  $("gTop").innerHTML = (d.top || []).map(t => `<tr><td>${esc(t.item)}</td><td>${esc(t.channel)}</td><td>${nf(t.views)}</td></tr>`).join("");
+  $("gLearn").innerHTML = (d.learned || []).map(x => `<li>${esc(x)}</li>`).join("");
+  $("gNext").innerHTML = (d.next || []).map(x => `<li>${esc(x)}</li>`).join("");
+  $("gUpd").textContent = "Report updated " + new Date(w.updated_at).toLocaleString("en-IN", { dateStyle:"medium", timeStyle:"short" }) + ". A new week is added every Monday.";
+}
+async function loadLive() {
+  const since = "2026-12-07T13:00:00Z";
+  const [l, p] = await Promise.all([
+    sb.from("nrif_leads").select("id", { count:"exact", head:true }).gte("created_at", since),
+    sb.from("nrif_social_posts").select("id", { count:"exact", head:true }).eq("status", "published")]);
+  const card = (c, v, label, sub) => `<div class="g-kpi" style="--c:${c}"><b>${v == null ? "—" : nf(v)}</b><span>${label}</span><small>${sub}</small></div>`;
+  $("gLive").innerHTML = card("var(--green)", l.count, "Real inquiries", "From the website and WhatsApp buttons") + card("var(--blue)", p.count, "FB / IG posts out", "Published by the posting agent");
 }
 $("leadsTab").onclick = () => showTab("leads");
 $("socialTab").onclick = () => showTab("social");
