@@ -104,14 +104,17 @@ async function onNewLead(id: string) {
   const filled = rows.filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== "");
   const willAck = looksLikeEmail(lead.email);
   const note = `Please call or WhatsApp within 2 working hours. ${willAck ? "The client has been sent an automatic acknowledgement with the document checklist." : "No email given, so no automatic acknowledgement was sent."}`;
+  // Every new-lead alert copies info@ and all active admins (Vikash, 14 Dec 2026), minus whoever owns the lead
+  const to = owner?.email ?? INFO;
+  const cc = [...new Set([INFO, ...(await admins())].map((e) => e.toLowerCase()))].filter((e) => e !== to.toLowerCase());
   await send({
-    to: owner?.email ?? INFO, cc: owner?.email && owner.email.toLowerCase() !== INFO ? INFO : undefined,
+    to, cc: cc.length ? cc : undefined,
     replyTo: lead.email || undefined, fromName: "Form145Form146 CRM",
     subject: `[Form145Form146] New enquiry for ${ownerName ?? "the team"}: ${lead.name || "(no name)"}${lead.purpose ? " - " + lead.purpose : ""}`,
     text: filled.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\n${note}\n\nOpen the CRM: ${CRM}`,
     html: wrapHtml(`<p>${esc(note)}</p><table cellpadding="6" style="border-collapse:collapse;font:14px Arial">${filled.map(([k, v]) => `<tr><td style="color:#555"><b>${esc(k)}</b></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table><p><a href="${CRM}">Open the CRM</a></p>`),
   });
-  await log(id, "owner_alert", { to: owner?.email ?? INFO });
+  await log(id, "owner_alert", { to, cc });
 
   // Client acknowledgement
   if (willAck) {
