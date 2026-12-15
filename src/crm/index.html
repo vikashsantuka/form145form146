@@ -95,7 +95,7 @@ aside h2 { font:800 1.2rem var(--display); margin:0 0 4px; }
 </style>
 </head>
 <body>
-<header><h1>NRIF Lead Desk</h1><span class="kv">Form145Form146.com</span><span class="sp"></span><span id="who" class="kv"></span><button id="leadsTab" hidden>Leads</button><button id="socialTab" hidden>Social</button><button id="growthTab" hidden>Growth</button><button id="add" hidden>+ Add lead</button><button id="teamBtn" hidden>Team</button><button id="csv" hidden>Export CSV</button><button id="out" hidden>Sign out</button></header>
+<header><h1>NRIF Lead Desk</h1><span class="kv">Form145Form146.com</span><span class="sp"></span><span id="who" class="kv"></span><button id="leadsTab" hidden>Leads</button><button id="socialTab" hidden>Social</button><button id="growthTab" hidden>Growth</button><a id="libLink" class="btn" href="https://docs.google.com/spreadsheets/d/15FnZH1We7iTem7TURQELSZ0aTzGkAD_zp8u-Jk-NMvE/edit" target="_blank" rel="noopener" title="Team library: bank forms, checklists, training, rules (Google Drive)" hidden>Library</a><button id="add" hidden>+ Add lead</button><button id="teamBtn" hidden>Team</button><button id="csv" hidden>Export CSV</button><button id="out" hidden>Sign out</button></header>
 <main>
   <section id="login" class="login">
     <h2 style="margin-top:0;font-family:var(--display)">Sign in</h2>
@@ -173,7 +173,7 @@ async function boot() {
   if (!session) return;
   const { data, error } = await sb.from("nrif_leads").select("*").order("created_at", { ascending: false }).limit(2000);
   if (error) { $("lmsg").textContent = "Signed in, but this account is not on the team list yet. Ask the admin to add " + session.user.email + "."; return; }
-  $("login").hidden = true; $("app").hidden = false; ["add","csv","out","leadsTab","socialTab","growthTab"].forEach(i => $(i).hidden = false);
+  $("login").hidden = true; $("app").hidden = false; ["add","csv","out","leadsTab","socialTab","growthTab","libLink"].forEach(i => $(i).hidden = false);
   $("who").textContent = session.user.email;
   leads = data;
   staff = (await sb.from("nrif_staff").select("*").order("name")).data || [];
