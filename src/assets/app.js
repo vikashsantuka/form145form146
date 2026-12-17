@@ -164,7 +164,10 @@
           if (form.hasAttribute('data-download')) {
             var files = (CFG.bankForms || {});
             var link = lead.bank && files[lead.bank];
-            msg.innerHTML = link
+            var own = link && (CFG.bankFormsOwn || []).indexOf(lead.bank) > -1;
+            msg.innerHTML = own
+              ? 'Thank you. <a href="' + BASE + link + '" target="_blank" rel="noopener"><b>Download the ' + escapeHtml(lead.bank) + ' remittance pack</b></a> (checklist plus ' + escapeHtml(lead.bank) + '\u2019s own forms). If your branch asks for a newer version, we will send it on WhatsApp within one working hour (IST).'
+              : link
               ? 'Thank you. <a href="' + BASE + link + '" target="_blank" rel="noopener"><b>Download the ' + escapeHtml(lead.bank) + ' remittance pack</b></a> (checklist and what to attach). We will WhatsApp you the bank\u2019s own latest request forms within one working hour (IST).'
               : 'Thank you. We will WhatsApp or email you the current ' + escapeHtml(lead.bank || 'bank') + ' remittance forms within one working hour (IST). <a href="' + waLink('Hi, please send me the ' + (lead.bank || '') + ' remittance forms. Name: ' + lead.name) + '" target="_blank" rel="noopener">Get them on WhatsApp now</a>.';
           }

@@ -356,11 +356,15 @@ def main():
     shutil.copytree("src/assets", os.path.join(OUT, "assets"))
     forms_dir = os.path.join("src", "assets", "forms")
     bank_forms = {}
+    bank_forms_own = []  # banks whose pack already includes the bank's own forms
     for bslug, bname in content.BANKS:
         if os.path.exists(os.path.join(forms_dir, bslug + ".pdf")):
             bank_forms[bname] = "assets/forms/" + bslug + ".pdf"
+            if os.path.isdir(os.path.join("bank-forms-source", bslug)):
+                bank_forms_own.append(bname)
     with open(os.path.join(OUT, "assets", "config.js"), "a", encoding="utf-8") as f:
         f.write("window.NRIF_CONFIG.bankForms = " + json.dumps(bank_forms) + ";\n")
+        f.write("window.NRIF_CONFIG.bankFormsOwn = " + json.dumps(bank_forms_own) + ";\n")
         f.write("window.NRIF_CONFIG.ga4 = " + json.dumps(GA4_ID) + "; window.NRIF_CONFIG.metaPixel = " + json.dumps(META_PIXEL_ID) + ";\n")
         f.write("window.NRIF_CONFIG.consent = " + json.dumps(bool(GA4_ID or META_PIXEL_ID)) + ";\n")
     import hashlib
