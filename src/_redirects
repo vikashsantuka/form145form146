@@ -7,3 +7,5 @@
 /blog          /guides/ 301
 /blog/*        /guides/ 301
 /contact       /get-started/ 301
+# Truncated link seen in Search Console (Dec 2026)
+/guides/nri-agricultural-  /guides/nri-agricultural-land-sale/ 301
