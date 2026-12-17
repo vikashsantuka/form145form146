@@ -13,9 +13,9 @@ from datetime import date
 BRAND = "NRI Foundation"
 DOMAIN = "https://form145form146.com"
 SITE_NAME = "Form145Form146.com"
-PHONE = "+91 78900 00890"
-PHONE_TEL = "+917890000890"
-WHATSAPP = "917890000890"
+PHONE = "+91 99371 60591"
+PHONE_TEL = "+919937160591"
+WHATSAPP = "919937160591"
 WA_TAG = "[Form145Form146]"  # shared WhatsApp with 360nri: every prefilled message starts with this tag
 
 
