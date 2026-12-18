@@ -1,4 +1,4 @@
-/* NRI Foundation site script: mobile menu, UTM capture, lead form submission to the CRM (Supabase). */
+/* The NRI Foundation site script: mobile menu, UTM capture, lead form submission to the CRM (Supabase). */
 (function () {
   var CFG = window.NRIF_CONFIG || {};
 

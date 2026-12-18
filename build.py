@@ -10,7 +10,7 @@ Rename the brand or domain by changing BRAND / DOMAIN below and rebuilding.
 import json, os, re, shutil, sys, html
 from datetime import date
 
-BRAND = "NRI Foundation"
+BRAND = "The NRI Foundation"
 DOMAIN = "https://form145form146.com"
 SITE_NAME = "Form145Form146.com"
 PHONE = "+91 78900 00890"
@@ -27,10 +27,10 @@ EMAIL = "info@form145form146.com"
 CITY = "Bengaluru, India"
 
 # ---- Trust details (each line shows on the site, in the footer, About page and schema, as soon as it is filled) ----
-LEGAL_ENTITY = ""      # firm is "NRI Foundation" (same as BRAND); set a fuller legal name here if it differs, e.g. "NRI Foundation Advisory Pvt Ltd" or "NRI Foundation (LLP)"
+LEGAL_ENTITY = ""      # firm is "The NRI Foundation" (same as BRAND); set a fuller legal name here if it differs, e.g. "NRI Foundation Advisory Pvt Ltd" or "NRI Foundation (LLP)"
 STREET_ADDRESS = "Cunningham Road, Bengaluru"   # corporate office (Vikash, 27 Nov 2026)
 POSTAL_CODE = "560052"
-REGISTERED_OFFICE = "6th Floor, 56E, Hemanta Basu Sarani, Kolkata, West Bengal 700001"
+REGISTERED_OFFICE = "Room No. 118, 6th Floor, Stephen House, 56E, Hemanta Basu Sarani, BBD Bag, Kolkata, West Bengal 700001"
 GSTIN = ""
 CA_PARTNERS = []       # e.g. [("CA Rohit Bajoria", "FCA, ICAI membership no. 123456", "assets/team/rohit.jpg")]
 GOOGLE_REVIEWS_URL = ""  # Google Business Profile review link, once live
@@ -51,7 +51,7 @@ PRICE_TAX_NOTE = "incl. GST"  # confirmed by Vikash 27 Nov 2026
 # the world, government registrations). Switch to "full" only once REGISTRATIONS and CLAIM_EVIDENCE are filled in.
 CLAIMS_MODE = "full"  # confirmed by Vikash 25 Nov 2026; Rohit holds the supporting documents
 REGISTRATIONS = {"Income Tax Dept (PAN/TAN)": "", "MCA (CIN/LLPIN)": "", "MSME (Udyam)": "", "DGFT (IEC)": ""}
-CLAIM_EVIDENCE = "*Based on NRI Foundation records of certificates issued and on published fees of other online providers, November 2026. Registration details available on request."  # e.g. "*Based on 12,400 certificates issued in FY 2025-26, audited by ..."
+CLAIM_EVIDENCE = "*Based on The NRI Foundation records of certificates issued and on published fees of other online providers, November 2026. Registration details available on request."  # e.g. "*Based on 12,400 certificates issued in FY 2025-26, audited by ..."
 
 # ---- Social profiles (shown in footer and schema once filled) ----
 SOCIAL = {"WhatsApp Channel": "", "YouTube": "https://www.youtube.com/channel/UCxRQ_Kaoi_VoVBwl7cmD1Aw", "Instagram": "https://www.instagram.com/form145form146/", "Facebook": "https://www.facebook.com/profile.php?id=61596844537223", "LinkedIn": "", "X": ""}
@@ -309,7 +309,7 @@ def org_schema():
         "url": DOMAIN + "/", "logo": DOMAIN + "/assets/nri-foundation-logo@2x.png", "image": DOMAIN + "/assets/og.png",
         "telephone": PHONE_TEL, "email": EMAIL,
         "address": {k: v for k, v in {"@type": "PostalAddress", "streetAddress": STREET_ADDRESS, "postalCode": POSTAL_CODE, "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"}.items() if v},
-        **({"location": [{"@type": "Place", "name": "Registered office", "address": {"@type": "PostalAddress", "streetAddress": "6th Floor, 56E, Hemanta Basu Sarani", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "postalCode": "700001", "addressCountry": "IN"}}]} if REGISTERED_OFFICE else {}),
+        **({"location": [{"@type": "Place", "name": "Registered office", "address": {"@type": "PostalAddress", "streetAddress": "Room No. 118, 6th Floor, Stephen House, 56E, Hemanta Basu Sarani, BBD Bag", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "postalCode": "700001", "addressCountry": "IN"}}]} if REGISTERED_OFFICE else {}),
         **({"legalName": LEGAL_ENTITY} if LEGAL_ENTITY else {}),
         "areaServed": ["IN", "US", "GB", "CA", "AU", "AE", "SG", "DE", "NZ"],
         "priceRange": "₹0 – ₹1,499",

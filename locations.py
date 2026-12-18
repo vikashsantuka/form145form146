@@ -25,8 +25,8 @@ EXTRA_COUNTRIES = [
 ]
 
 OFFICES = {
-    "kolkata": dict(label="Registered office", street="6th Floor, 56E, Hemanta Basu Sarani", locality="Kolkata", region="West Bengal", postal="700001",
-                    maps="https://www.google.com/maps/search/?api=1&query=56E+Hemanta+Basu+Sarani+Kolkata+700001"),
+    "kolkata": dict(label="Registered office", street="Room No. 118, 6th Floor, Stephen House, 56E, Hemanta Basu Sarani, BBD Bag", locality="Kolkata", region="West Bengal", postal="700001",
+                    maps="https://www.google.com/maps/search/?api=1&query=Stephen+House+56E+Hemanta+Basu+Sarani+Kolkata+700001"),
     "bengaluru": dict(label="Corporate office", street="Cunningham Road", locality="Bengaluru", region="Karnataka", postal="560052",
                       maps="https://www.google.com/maps/search/?api=1&query=Cunningham+Road+Bengaluru+560052"),
 }
