@@ -831,7 +831,7 @@ def register(b):
             return f"""
 <section><div class="wrap article-grid" style="padding-top:20px"><article class="prose">
 <p class="eyebrow">Guide</p><h1>{g['h1']}</h1>
-<p class="meta">By the {b.BRAND} CA desk · Reviewed {b.REVIEWED} · {g['read']} read</p>
+<p class="meta">By the {b.BRAND.removeprefix('The ')} CA desk · Reviewed {b.REVIEWED} · {g['read']} read</p>
 {txt}
 {faq_html}
 <div class="callout" style="margin-top:28px"><b>Need this done for you?</b> Form 145 is free and {price}. We check your case and your bank's checklist free before you pay.

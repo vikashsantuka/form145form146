@@ -37,7 +37,7 @@ async function log(lead_id: string | null, kind: string, detail: Record<string, 
 }
 async function send(o: { to: string | string[]; cc?: string | string[]; subject: string; text: string; html: string; replyTo?: string; fromName?: string }) {
   if (!PASS) throw new Error("ZOHO_SMTP_PASSWORD not set");
-  await mailer.sendMail({ from: `"${o.fromName ?? "NRI Foundation"}" <${USER}>`, to: o.to, cc: o.cc, replyTo: o.replyTo ?? INFO, subject: o.subject, text: o.text, html: o.html });
+  await mailer.sendMail({ from: `"${o.fromName ?? "The NRI Foundation"}" <${USER}>`, to: o.to, cc: o.cc, replyTo: o.replyTo ?? INFO, subject: o.subject, text: o.text, html: o.html });
 }
 const para = (lines: string[]) => lines.map((l) => `<p style="margin:0 0 12px">${l}</p>`).join("");
 const wrapHtml = (inner: string) => `<div style="font:15px/1.55 Arial,sans-serif;color:#1a1a1a;max-width:600px">${inner}</div>`;
@@ -58,10 +58,10 @@ const docsFor = (purpose: string | null) => {
   return hit ? [...COMMON, ...hit[1]] : [...COMMON, "Documents showing where the money came from (sale deed, rent agreement, will, investment statements)"];
 };
 const footer = () => para([
-  `Team NRI Foundation<br>Form 145 &amp; 146 specialists · <a href="${SITE}">form145form146.com</a><br>${PHONE} (WhatsApp) · ${INFO}`,
+  `The NRI Foundation team<br>Form 145 &amp; 146 specialists · <a href="${SITE}">form145form146.com</a><br>${PHONE} (WhatsApp) · ${INFO}`,
   `<span style="color:#777;font-size:12px">We never ask for your internet banking password or OTP. If you don't want reminder emails, reply STOP.</span>`,
 ]);
-const footerText = `Team NRI Foundation\nForm 145 & 146 specialists · ${SITE}\n${PHONE} (WhatsApp) · ${INFO}\n\nWe never ask for your internet banking password or OTP. If you don't want reminder emails, reply STOP.`;
+const footerText = `The NRI Foundation team\nForm 145 & 146 specialists · ${SITE}\n${PHONE} (WhatsApp) · ${INFO}\n\nWe never ask for your internet banking password or OTP. If you don't want reminder emails, reply STOP.`;
 
 // ---------- Assignment ----------
 async function pickOwner(lead: any) {
@@ -122,14 +122,14 @@ async function onNewLead(id: string) {
     const what = lead.purpose && !/whatsapp|question|other|callback/i.test(lead.purpose) ? ` for <b>${esc(lead.purpose.toLowerCase())}</b>` : "";
     const html = wrapHtml(para([
       `Hi ${esc(first(lead.name))},`,
-      `Thank you for contacting NRI Foundation. We have your enquiry${what}, and ${ownerName ? esc(first(ownerName)) + " from our team" : "a specialist"} will call or WhatsApp you shortly, usually the same working day.`,
+      `Thank you for contacting The NRI Foundation. We have your enquiry${what}, and ${ownerName ? esc(first(ownerName)) + " from our team" : "a specialist"} will call or WhatsApp you shortly, usually the same working day.`,
       `To save time, here is what banks usually need. Send whatever you have; we will tell you exactly what is missing for your case:`,
     ]) + `<ul style="margin:0 0 12px">${docs.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` + para([
       `You can reply to this email with the documents, or send them on <a href="${WA}">WhatsApp</a>.`,
       `Our fees: Form 145 filing is free. Form 146 (CA certificate) is ₹999, or ₹1,499 for property sale, inheritance and capital gains, incl. GST. We confirm whether you need Form 146 at all, free.`,
     ]) + footer());
-    const text = `Hi ${first(lead.name)},\n\nThank you for contacting NRI Foundation. We have your enquiry${lead.purpose ? " for " + lead.purpose.toLowerCase() : ""}, and ${ownerName ? first(ownerName) + " from our team" : "a specialist"} will call or WhatsApp you shortly, usually the same working day.\n\nTo save time, here is what banks usually need. Send whatever you have; we will tell you exactly what is missing for your case:\n${docs.map((d) => "- " + d).join("\n")}\n\nYou can reply to this email with the documents, or send them on WhatsApp: ${WA}\n\nOur fees: Form 145 filing is free. Form 146 (CA certificate) is ₹999, or ₹1,499 for property sale, inheritance and capital gains, incl. GST. We confirm whether you need Form 146 at all, free.\n\n${footerText}`;
-    await send({ to: lead.email.trim(), subject: "We have your enquiry: NRI Foundation (Form 145 & 146)", text, html });
+    const text = `Hi ${first(lead.name)},\n\nThank you for contacting The NRI Foundation. We have your enquiry${lead.purpose ? " for " + lead.purpose.toLowerCase() : ""}, and ${ownerName ? first(ownerName) + " from our team" : "a specialist"} will call or WhatsApp you shortly, usually the same working day.\n\nTo save time, here is what banks usually need. Send whatever you have; we will tell you exactly what is missing for your case:\n${docs.map((d) => "- " + d).join("\n")}\n\nYou can reply to this email with the documents, or send them on WhatsApp: ${WA}\n\nOur fees: Form 145 filing is free. Form 146 (CA certificate) is ₹999, or ₹1,499 for property sale, inheritance and capital gains, incl. GST. We confirm whether you need Form 146 at all, free.\n\n${footerText}`;
+    await send({ to: lead.email.trim(), subject: "We have your enquiry: The NRI Foundation (Form 145 & 146)", text, html });
     await db.from("nrif_leads").update({ acked_at: new Date().toISOString() }).eq("id", id);
     await log(id, "client_ack", { to: lead.email.trim(), docs: docs.length });
   }
