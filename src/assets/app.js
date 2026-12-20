@@ -185,7 +185,8 @@
     });
   });
 
-  // WhatsApp safety net: before opening a chat, ask for name + phone and save it to the CRM
+  // WhatsApp gate (off by default since 20 Dec 2026: testing direct chat; set waGate: true in config.js to turn it back on).
+  // When on: before opening a chat, ask for name + phone and save it to the CRM
   // (which also emails info@), so no WhatsApp enquiry is lost on the shared number.
   var waDone = read('nrif_wa_lead') === '1';
   function waModal(href) {
@@ -229,7 +230,7 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me/' + (CFG.whatsapp || 'x') + '"]');
-    if (!a || waDone || !CFG.supabaseUrl || a.closest('.form-msg')) return;
+    if (!a || !CFG.waGate || waDone || !CFG.supabaseUrl || a.closest('.form-msg')) return;
     e.preventDefault();
     waModal(a.href);
   });
