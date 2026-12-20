@@ -5,5 +5,6 @@ window.NRIF_CONFIG = {
   phoneDisplay: "+91 78900 00890",
   whatsapp: "917890000890",
   supabaseUrl: "https://wgleiobzdkkckkpucvbm.supabase.co",
+  waGate: false, // true = ask name + phone before opening WhatsApp (test of direct chat started 20 Dec 2026)
   supabaseKey: "sb_publishable_c5gW3MoluG8Ia_BP55eJBA_j-w-QrLn"
 };
