@@ -312,7 +312,7 @@ function open(l) {
   d.innerHTML = `
     <div style="display:flex;justify-content:space-between;gap:10px"><h2>${isNew ? "New lead" : esc(current.name)}</h2><button id="x">Close</button></div>
     ${isNew ? "" : `<div class="kv">Created ${new Date(current.created_at).toLocaleString("en-IN")} · from <b>${esc(current.source_page||"")}</b>${current.utm_campaign?` · campaign <b>${esc(current.utm_campaign)}</b>`:""}</div>
-    <div class="row-actions">${wa?`<a class="btn" href="https://wa.me/${wa}?text=${encodeURIComponent("Hi " + (current.name||"").split(" ")[0] + ", this is NRI Foundation about your Form 145/146 request.")}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:${esc(current.phone)}">Call</a>`:""}${current.email?`<a class="btn" href="mailto:${esc(current.email)}">Email</a>`:""}</div>`}
+    <div class="row-actions">${wa?`<a class="btn" href="https://wa.me/${wa}?text=${encodeURIComponent("Hi " + (current.name||"").split(" ")[0] + ", this is The NRI Foundation about your Form 145/146 request.")}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:${esc(current.phone)}">Call</a>`:""}${current.email?`<a class="btn" href="mailto:${esc(current.email)}">Email</a>`:""}</div>`}
     <div class="grid2">
       <div><label>Name</label><input id="d_name" value="${esc(current.name)}"></div>
       <div><label>Phone</label><input id="d_phone" value="${esc(current.phone)}"></div>

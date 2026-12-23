@@ -376,6 +376,14 @@ GUIDES = GUIDES + BATCH3_GUIDES
 COMPLEX_SLUGS = COMPLEX_SLUGS | BATCH3_COMPLEX
 COUNTRIES = COUNTRIES + EXTRA_COUNTRIES
 
+# ---- Batch 4 guides: residents and businesses paying abroad (20 Dec 2026) ----
+from guides_batch4 import BATCH4_GUIDES, BATCH4_CATEGORY  # noqa: E402
+for _g in BATCH4_GUIDES:
+    _g.setdefault("date", "2026-12-20")
+    GUIDE_SEO[_g["slug"]] = _g["seo"]
+GUIDES = GUIDES + BATCH4_GUIDES
+GUIDE_CATS = GUIDE_CATS + [BATCH4_CATEGORY]
+
 
 def lead_form(L, heading="Get your Form 145 and Form 146", sub="Free check of what your bank needs. A specialist calls or WhatsApps you within one working day.",
               purpose="", lead_type="nri", fid="lead", show_bank=True, extra="", download=False, button="Get my free check", short=False):
@@ -456,7 +464,7 @@ def register(b):
   <p class="eyebrow">For NRIs and businesses sending money out of India</p>
   <h1>Form 145 &amp; Form 146, done for you<span class="was">The new Form 15CA and 15CB, with your bank paperwork included</span></h1>
   <p class="lead">Free Form 145 filing. A CA-signed Form 146 certificate with every bank document you need, from ₹999 incl. GST. Your money moves from your NRO account to your account abroad, without a trip to India.</p>
-  <ul class="ticks"><li>Certificate in 24 to 48 hours once documents are in</li><li>Any bank, any amount, any country</li><li>Lowest legal tax: DTAA rates, correct capital gains, excess TDS reclaimed</li></ul>
+  <ul class="ticks"><li>Certificate in 24 to 48 hours once documents are in</li><li>Any bank, any amount, any country</li><li>Lowest legal tax: DTAA rates, correct capital gains, excess TDS reclaimed</li><li>Also for residents and businesses paying abroad: <a href="{L('guides/form-145-146-payment-to-foreign-vendor')}">foreign vendors</a>, <a href="{L('guides/form-145-146-software-saas-payment')}">software</a>, <a href="{L('guides/form-145-146-loan-repayment-abroad')}">loan repayment</a></li></ul>
   <div class="btn-row"><a class="btn btn-primary" href="{L('get-started')}">Get my free check</a><a class="btn btn-ghost" href="{L('talk-to-ca')}">Talk to a CA</a></div>
   {country_picker(L)}
   <a class="initiative" style="margin-top:18px;display:inline-flex" href="{L('about')}"><span>An initiative of</span>{logo_img(b, 40, eager=True)}</a>
@@ -526,15 +534,15 @@ def register(b):
   <div class="sticky-side">{lead_form(L, fid="home")}</div>
 </div></section>
 """
-    page(slug="", title="Form 145 & 146 (new 15CA/15CB) for NRIs | Form 145 free",
-         desc="Form 145 and Form 146 (formerly 15CA/15CB) for NRIs. Form 145 filed free, CA-signed Form 146 with bank paperwork from ₹999, ready in 24-48 hours.",
+    page(slug="", title="Form 145 & 146 (new 15CA/15CB) online | Form 145 free",
+         desc="Form 145 and Form 146 (formerly 15CA/15CB) for NRIs, residents and businesses paying abroad. Form 145 filed free; CA-signed Form 146 with bank paperwork from ₹999 in 24-48 hours.",
          h1="Form 145 & Form 146", body=home, priority="1.0",
          schema=[b.faq_schema(FAQS[:6]), b.service_schema("Form 145 and Form 146 for foreign remittance", "Free Form 145 filing and CA-certified Form 146 with bank paperwork for NRI repatriation and outward remittances.", 999, "")])
 
     # ---------------- Form 145 ----------------
     f145_faq = [FAQS[0], FAQS[1], ("Can I file Form 145 myself?", "Yes, from your own PAN login on the income tax e-filing portal. Most errors come from mismatches with Form 146 and the bank form, which is why we prepare it with you for free."),
                 ("Is Form 145 needed for NRE transfers?", FAQS[8][1])]
-    page(slug="form-145", nav="form-145", title="Form 145 (formerly Form 15CA): filing for NRIs, free | " + b.SITE_NAME,
+    page(slug="form-145", nav="form-145", title="Form 145 (old 15CA): who files it, parts & free online filing (2026)",
          desc="Form 145 is the new Form 15CA under the Income-tax Rules 2026. Who must file it, the parts, documents needed and free filing support for NRIs and businesses.",
          h1="Form 145", crumbs=[], body=lambda L: f"""
 <section class="hero"><div class="wrap hero-grid"><div>
@@ -567,7 +575,7 @@ def register(b):
 
     # ---------------- Form 146 ----------------
     f146_faq = [FAQS[2], FAQS[12], FAQS[4], FAQS[9], ("Will my bank accept a Form 146 from you?", "Yes. Form 146 is a statutory certificate signed by a practising CA with a UDIN. Banks accept it from any practising CA; we also format the pack to each bank's checklist.")]
-    page(slug="form-146", nav="form-146", title="Form 146 (formerly 15CB) CA certificate from ₹999 | " + b.SITE_NAME,
+    page(slug="form-146", nav="form-146", title="Form 146 (old 15CB) CA certificate online from ₹999, 24-48 hrs",
          desc="Form 146 is the new Form 15CB: a practising CA's certificate for foreign remittances. CA-signed with UDIN in 24-48 hours, from ₹999 with full bank paperwork.",
          h1="Form 146", body=lambda L: f"""
 <section class="hero"><div class="wrap hero-grid"><div>
@@ -744,28 +752,37 @@ def register(b):
 <p class="muted small" style="margin-top:16px">Bank names are used only to describe which bank's paperwork we prepare. {b.BRAND} is independent and not affiliated with these banks unless stated.</p></div></section>
 <section class="band"><div class="wrap grid g2" style="align-items:center"><div><h2>Are you a bank?</h2><p class="muted">Refer customers who need Form 145/146 and we return them with a complete, bank-ready pack at ₹499. No change to your remittance relationship with the customer.</p><a class="btn btn-primary" href="{L('bank-partners')}">Bank partnerships</a></div></div></section>""", priority="0.8")
 
+    BANK_SHORT = {"sbi": "SBI", "hsbc": "HSBC", "dbs-bank": "DBS Bank", "standard-chartered": "Standard Chartered"}
     for s, n in BANKS:
-        bfaq = [(f"What documents does {n} need for an NRO outward remittance?", f"Typically Form 145 acknowledgement, Form 146 CA certificate, Form A2, {n}'s own remittance request or letter, PAN, and proof of the source of funds. Branches can ask for more on large amounts; we prepare the full pack."),
-                (f"Can I send money abroad from {n} without visiting the branch?", "In most cases yes, through internet banking, email from your registered address or your relationship manager. If originals are required, we arrange pick-up or courier."),
+        sn = BANK_SHORT.get(s, n)
+        bfaq = [(f"Where do I get the {sn} outward remittance form?", f"Branches and internet banking use {sn}'s own outward remittance request together with Form A2. Formats change, so request the current {sn} set on our bank forms page and we send it with a checklist of what to attach."),
+                (f"When does {sn} ask for Form 145 and Form 146 (15CA/15CB)?", f"When the money going abroad could be taxable in India: repatriating NRO balances (rent, property sale, FD interest, inheritance), and payments by residents or businesses to someone abroad, such as a foreign vendor, consultant, software licence or interest. Form 145 is the online declaration; Form 146 is the CA certificate, needed above ₹5 lakh where the payment is taxable."),
+                (f"Do residents sending money abroad from {sn} need Form 145/146?", "Personal remittances under the Liberalised Remittance Scheme (education, travel, gifts, family maintenance) usually need only Form A2 and the LRS declaration. Payments that are income for the person abroad usually need Form 145/146. Branches sometimes ask anyway; we tell you which applies before you submit."),
+                (f"What documents does {sn} need for an NRO outward remittance?", f"Typically Form 145 acknowledgement, Form 146 CA certificate, Form A2, {sn}'s own remittance request or letter, PAN, and proof of the source of funds. Branches can ask for more on large amounts; we prepare the full pack."),
+                (f"Can I send money abroad from {sn} without visiting the branch?", "In most cases yes, through internet banking, email from your registered address or your relationship manager. If originals are required, we arrange pick-up or courier."),
                 ("How much does it cost?", FAQS[3][1])]
 
-        def body(L, n=n, bfaq=bfaq):
+        def body(L, n=n, sn=sn, bfaq=bfaq):
+            e, es = _h.escape(n), _h.escape(sn)
             return f"""
-<section class="hero"><div class="wrap"><p class="eyebrow">Bank checklist</p><h1>Form 145 and Form 146 for {_h.escape(n)}</h1>
-<p class="lead prose">Sending money abroad from your {_h.escape(n)} NRO account? We prepare the certificate, file the declaration and fill {_h.escape(n)}'s remittance forms so the branch can process it without back-and-forth.</p>
-<div class="btn-row"><a class="btn btn-primary" href="#lead-b">Get a free check</a></div></div></section>
+<section class="hero"><div class="wrap"><p class="eyebrow">{es} outward remittance</p><h1>{es} outward remittance form, Form A2 and Form 145/146</h1>
+<p class="lead prose">Sending money abroad from {e}? Here is the form set {es} asks for, how to fill Form A2 without a rejection, and when you also need Form 145 and Form 146 (formerly 15CA/15CB). Form 145 is free with us; the CA certificate starts at {b.PRICE_STD} incl. GST.</p>
+<div class="btn-row"><a class="btn btn-primary" href="{L('bank-forms')}">Get the {es} forms</a><a class="btn btn-ghost" href="{b.wa_link()}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></section>
 <section><div class="wrap article-grid"><div class="prose">
-<h2>{_h.escape(n)} remittance checklist</h2>
-<ul><li>Form 146 CA certificate with UDIN</li><li>Form 145 acknowledgement from the income tax portal</li><li>Form A2 with the correct RBI purpose code</li><li>{_h.escape(n)} outward remittance request / NRO repatriation letter</li><li>PAN, passport or OCI card</li><li>Source-of-funds documents (sale deed, rent agreement, will, statements)</li><li>Overseas beneficiary details: account/IBAN, SWIFT, bank address</li></ul>
-<div class="note">Branch checklists change. We confirm {_h.escape(n)}'s current requirement with you before submission.</div>
-<h2>Download {_h.escape(n)} remittance forms</h2><p>Get {_h.escape(n)}'s current outward remittance request, Form A2 and NRO repatriation letter. <a href="{L('bank-forms')}">Get the {_h.escape(n)} forms →</a></p>
-<h2>Tips for a smooth {_h.escape(n)} transfer</h2>
-<ul><li>Use the same name spelling on every form as on your {_h.escape(n)} account.</li><li>Ask your relationship manager for the exchange rate on large amounts before submitting.</li><li>Keep the SWIFT copy (MT103) the bank gives you; your overseas bank may ask for it.</li></ul>
+<h2>The {es} outward remittance form set</h2>
+<ul><li><b>{es} outward remittance request</b> (the bank's own application or NRO repatriation letter)</li><li><b>Form A2</b>: the FEMA application with the RBI purpose code</li><li><b>Form 145</b> acknowledgement from the income tax portal, if the payment can be taxable in India</li><li><b>Form 146</b> CA certificate with UDIN, above ₹5 lakh where the payment is taxable</li><li>PAN, passport or OCI card (NRIs), and KYC as on your {es} account</li><li>Source-of-funds documents: sale deed, rent agreement, will, FD or interest certificates, vendor invoice</li><li>Beneficiary details abroad: account number or IBAN, SWIFT/BIC, bank name and address</li></ul>
+<div class="note">Branch checklists change. We confirm {es}'s current requirement with you before submission.</div>
+<h2>How to fill the {es} remittance form and Form A2</h2>
+<ol><li><b>Remitter details:</b> name exactly as on your {es} account, PAN, address and the account to debit (NRO, NRE or savings).</li><li><b>Amount and currency:</b> state the foreign currency amount, or the rupee amount to convert. Do not round it differently from Form 145/146.</li><li><b>Purpose code:</b> pick the RBI code that matches the money, for example family maintenance, property sale proceeds or a service payment. A wrong code is the most common reason for a return. See our <a href="{L('guides/purpose-codes-for-remittance')}">purpose code guide</a>.</li><li><b>Beneficiary:</b> full name and address, account number or IBAN, SWIFT/BIC, and the bank's address. Add the intermediary bank only if the receiving bank asked for it.</li><li><b>Declarations:</b> sign the FEMA declaration and, for residents, the LRS declaration that this year's total stays within USD 250,000. NRO repatriation has its own USD 1 million per year limit.</li><li><b>Attach</b> the Form 145 acknowledgement and Form 146 certificate when they apply, with the same amount, purpose and beneficiary as on Form A2.</li></ol>
+<h2>When {es} asks for Form 145 and Form 146</h2>
+<p><b>NRIs:</b> almost always when repatriating from an NRO account, whether it is rent, property sale proceeds, FD interest, a pension or an inheritance. <b>Residents and businesses:</b> when the payment is income for the person abroad, for example a foreign vendor, consultant or software licence, interest, or royalty. Most personal LRS remittances by residents (education, travel, gifts, family maintenance) need only Form A2. Not sure? Use the free <a href="{L('form-146-checker')}">30-second Form 146 checker</a>.</p>
+<h2>Tips for a smooth {es} transfer</h2>
+<ul><li>Use the same name spelling on every form as on your {es} account.</li><li>Ask your relationship manager for the exchange rate on large amounts before submitting.</li><li>Keep the SWIFT copy (MT103) the bank gives you; your overseas bank may ask for it.</li></ul>
 <h2>Questions</h2>{faq_block(bfaq)}
 </div><aside class="sticky-side" id="lead-b">{lead_form(L, fid='bk')}</aside></div></section>{cta_band(L)}"""
-        page(slug="banks/" + s, nav="banks", title=f"{n.split(' (')[0]} Form 145/146 & remittance forms | {b.SITE_NAME}",
-             desc=f"Form 145, Form 146 (15CA/15CB) and Form A2 for {n} NRO outward remittance. Checklist, process and CA certificate from ₹999.",
-             h1=f"Form 145 and Form 146 for {n}", crumb=n, crumbs=[("Banks", "banks")], body=body, schema=[b.faq_schema(bfaq)], priority="0.6")
+        page(slug="banks/" + s, nav="banks", title=f"{sn} Outward Remittance Form, A2 & Form 145/146 (2026)",
+             desc=f"{sn} outward remittance form set, how to fill Form A2, and when {sn} asks for Form 145/146 (old 15CA/15CB). Get the forms free; CA certificate from ₹999.",
+             h1=f"{sn} outward remittance form, Form A2 and Form 145/146", crumb=n, crumbs=[("Banks", "banks")], body=body, schema=[b.faq_schema(bfaq)], priority="0.7")
 
     # ---------------- Bank partners ----------------
     page(slug="bank-partners", title="Bank partnerships: Form 145/146 for your NRI customers | " + b.SITE_NAME,
@@ -831,7 +848,7 @@ def register(b):
             return f"""
 <section><div class="wrap article-grid" style="padding-top:20px"><article class="prose">
 <p class="eyebrow">Guide</p><h1>{g['h1']}</h1>
-<p class="meta">By the {b.BRAND} CA desk · Reviewed {b.REVIEWED} · {g['read']} read</p>
+<p class="meta">By the {b.BRAND.removeprefix('The ')} CA desk · Reviewed {b.REVIEWED} · {g['read']} read</p>
 {txt}
 {faq_html}
 <div class="callout" style="margin-top:28px"><b>Need this done for you?</b> Form 145 is free and {price}. We check your case and your bank's checklist free before you pay.

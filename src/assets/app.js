@@ -1,4 +1,4 @@
-/* NRI Foundation site script: mobile menu, UTM capture, lead form submission to the CRM (Supabase). */
+/* The NRI Foundation site script: mobile menu, UTM capture, lead form submission to the CRM (Supabase). */
 (function () {
   var CFG = window.NRIF_CONFIG || {};
 
@@ -164,7 +164,10 @@
           if (form.hasAttribute('data-download')) {
             var files = (CFG.bankForms || {});
             var link = lead.bank && files[lead.bank];
-            msg.innerHTML = link
+            var own = link && (CFG.bankFormsOwn || []).indexOf(lead.bank) > -1;
+            msg.innerHTML = own
+              ? 'Thank you. <a href="' + BASE + link + '" target="_blank" rel="noopener"><b>Download the ' + escapeHtml(lead.bank) + ' remittance pack</b></a> (checklist plus ' + escapeHtml(lead.bank) + '\u2019s own forms). If your branch asks for a newer version, we will send it on WhatsApp within one working hour (IST).'
+              : link
               ? 'Thank you. <a href="' + BASE + link + '" target="_blank" rel="noopener"><b>Download the ' + escapeHtml(lead.bank) + ' remittance pack</b></a> (checklist and what to attach). We will WhatsApp you the bank\u2019s own latest request forms within one working hour (IST).'
               : 'Thank you. We will WhatsApp or email you the current ' + escapeHtml(lead.bank || 'bank') + ' remittance forms within one working hour (IST). <a href="' + waLink('Hi, please send me the ' + (lead.bank || '') + ' remittance forms. Name: ' + lead.name) + '" target="_blank" rel="noopener">Get them on WhatsApp now</a>.';
           }
@@ -182,7 +185,8 @@
     });
   });
 
-  // WhatsApp safety net: before opening a chat, ask for name + phone and save it to the CRM
+  // WhatsApp gate (off by default since 20 Dec 2026: testing direct chat; set waGate: true in config.js to turn it back on).
+  // When on: before opening a chat, ask for name + phone and save it to the CRM
   // (which also emails info@), so no WhatsApp enquiry is lost on the shared number.
   var waDone = read('nrif_wa_lead') === '1';
   function waModal(href) {
@@ -226,7 +230,7 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me/' + (CFG.whatsapp || 'x') + '"]');
-    if (!a || waDone || !CFG.supabaseUrl || a.closest('.form-msg')) return;
+    if (!a || !CFG.waGate || waDone || !CFG.supabaseUrl || a.closest('.form-msg')) return;
     e.preventDefault();
     waModal(a.href);
   });
