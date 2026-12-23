@@ -16,8 +16,8 @@ const USER = Deno.env.get("ZOHO_SMTP_USER") ?? "info@form145form146.com";
 const PASS = Deno.env.get("ZOHO_SMTP_PASSWORD") ?? "";
 const SITE = "https://form145form146.com";
 const CRM = SITE + "/crm/";
-const WA = "https://wa.me/917890000890?text=" + encodeURIComponent("[Form145Form146] Sending my documents");
-const PHONE = "+91 78900 00890";
+const WA = "https://wa.me/919937160591?text=" + encodeURIComponent("[Form145Form146] Sending my documents");
+const PHONE = "+91 99371 60591";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const mailer = nodemailer.createTransport({ host: "smtp.zoho.in", port: 465, secure: true, auth: { user: USER, pass: PASS } });

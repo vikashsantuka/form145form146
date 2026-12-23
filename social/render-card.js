@@ -33,7 +33,7 @@ p{font:500 37px/1.45 Inter;margin:0 0 14px}
 </style></head><body>
 <div class="logo"><img src="${logo}"></div>${total > 1 ? `<div class="count">${n} / ${total}</div>` : ""}
 <div class="body"><div class="tag">${esc(c.tag || "NRI FOUNDATION")}</div><h1>${esc(c.headline)}</h1>${(c.lines || []).map((l) => `<p>${rich(l)}</p>`).join("")}</div>
-<div class="bar"><span>WhatsApp +91 78900 00890</span><span>form145form146.com</span></div>
+<div class="bar"><span>WhatsApp +91 99371 60591</span><span>form145form146.com</span></div>
 </body></html>`;
 }
 
