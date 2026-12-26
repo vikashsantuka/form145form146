@@ -1,17 +1,16 @@
 # Weekly social content job (NRI Foundation · Form145Form146.com)
 
-You run every Saturday. Your job: write next week's Facebook + Instagram posts (Monday to Sunday, IST), render an image card for each, and send them to the approval queue. **You never publish anything.** A person approves each post in the CRM (https://form145form146.com/crm/ → Social); the CRM agent publishes approved posts at their scheduled time.
+You run every Saturday. Your job: write next week's **2** Facebook + Instagram image posts (Tuesday and Friday, IST), render an image card for each, and send them to the approval queue. **You never publish anything.** A person approves each post in the CRM (https://form145form146.com/crm/ → Social); the CRM agent publishes approved posts at their scheduled time.
+
+**Volume (Vikash, 12 Dec 2026):** 2 image posts a week, because image posts were getting almost no reach. Daily Reels carry Facebook and Instagram and are not part of this job. If the prompt that started you still says 7 posts, this file wins.
 
 ## Steps
 
-1. `cd` into the repository. Work out next week's dates: the Monday after today (IST) through the Sunday after it.
-2. Get context: `NRIF_INTAKE_KEY=<key> node social/push-posts.js --context`. It returns the last 80 posts (titles, sources, status) and the lead sources/purposes of the last 14 days. **Skip any date that already has a post** (any status except rejected) in that list; if all 7 dates are taken, stop and report that nothing was needed. Don't repeat a topic used in the last 3 weeks. Lean toward purposes and sources that brought leads.
-3. Plan **one post per day, 7 posts**, scheduled at 09:30 IST (`YYYY-MM-DDT09:30:00+05:30`). Mix across the week:
-   - 3 practical explainers (one purpose each: property sale, rent, inheritance, NRO interest/FD, shares/MF, gifts, business payments, NRO→NRE),
-   - 1 "documents checklist" post,
-   - 1 myth/mistake post (common reasons banks reject remittances),
-   - 1 price/offer post (Form 145 free, Form 146 ₹999 / ₹1,499 incl. GST),
-   - 1 question/engagement post ("Comment your question", "Which country are you in?").
+1. `cd` into the repository. Work out next week's two dates: the Tuesday and the Friday of the week that starts on the Monday after today (IST).
+2. Get context: `NRIF_INTAKE_KEY=<key> node social/push-posts.js --context`. It returns the last 80 posts (titles, sources, status) and the lead sources/purposes of the last 14 days. Count the image posts already in that Monday to Sunday week (any status except `rejected`; ignore `external` rows, which are videos). **Write only as many as are needed to reach 2**, on a free Tuesday or Friday. If there are already 2 or more, stop and report that nothing was needed. Don't repeat a topic used in the last 3 weeks. Lean toward purposes and sources that brought leads.
+3. Plan **2 posts, Tuesday and Friday**, scheduled at 09:30 IST (`YYYY-MM-DDT09:30:00+05:30`):
+   - Until 31 March 2027, at least 1 of the 2 is about **property sale or inheritance** money leaving India (Vikash, 22 Dec 2026).
+   - The other rotates week by week: a practical explainer (rent, NRO interest/FD, shares/MF, gifts, business payments, NRO→NRE), a documents checklist, a myth/mistake post (why banks reject remittances), a price/offer post (Form 145 free, Form 146 ₹999 / ₹1,499 incl. GST), or a question post ("Comment your question").
    If `social/kit/content-calendar.csv` has a row for one of those dates, use that row's topic and caption (tidy it, keep it accurate). If `social/kit/images/dayNN.png` exists for that row (NN = the Day column, two digits) and it is a single image (not `-slideN`), use that PNG as the image instead of rendering a new card. Also look in `/mnt/project-files/social-launch-kit/ready-to-post-images/` if that folder exists: newer ready-made images (days 15 to 30) land there first; prefer it over `social/kit/images/`.
 4. Source facts only from this repository: `content.py` (guides, FAQs, use cases, prices) and `social/kit/`. Each post links to the most relevant guide on https://form145form146.com with UTM tags: `?utm_source=facebook&utm_medium=social&utm_campaign=wk_<monday YYYYMMDD>` (the CRM adds the same link for both platforms; Instagram gets "Link in bio").
 5. Write each caption to the reach rules in `social/RESEARCH.md` (read it first, every run):
@@ -24,7 +23,7 @@ You run every Saturday. Your job: write next week's Facebook + Instagram posts (
    - No city names (we serve NRIs online, anywhere). No invented client stories; use clearly typical scenarios.
 6. Render cards: write `cards.json` (one entry per post without a ready-made PNG: `file` = the date, `tag` ≤ 3 words, `headline` ≤ 70 characters, `lines` = 2 to 4 short lines, `**bold**` for prices or key numbers) and run `node social/render-card.js cards.json out`. **Look at every rendered image** and fix any overflow, cut-off or awkward wrap (shorten the text and re-render).
 7. Write `posts.json` (see the header of `social/push-posts.js` for the shape; `source` = `agent:<date>` so a rerun never duplicates) and run `NRIF_INTAKE_KEY=<key> node social/push-posts.js posts.json "<one line on the week's theme>"`. This queues the posts as drafts and emails the approvers.
-8. Don't commit anything to the repository. Finish with a short summary: the 7 dates, titles, and anything you skipped.
+8. Don't commit anything to the repository. Finish with a short summary: the 2 dates, titles, and anything you skipped.
 
 ## If something fails
 
