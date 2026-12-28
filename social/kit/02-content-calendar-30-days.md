@@ -277,7 +277,7 @@ Our prices. Simple. 💯
 Form 145: FREE
 Form 146: ₹999
 Property sale / inheritance / capital gains: ₹999
-Referred by your bank: ₹499
+Referred by your bank: ₹999, same price
 
 Includes your bank's remittance forms and checklist.
 
@@ -522,7 +522,7 @@ To bank relationship managers and wealth teams who serve NRIs 👋
 
 Every time a remittance gets stuck on Form 145/146, the client blames the bank.
 
-Refer your NRI clients to NRI Foundation: they get Form 146 at ₹499, and documents your branch can process the first time. We never touch the money; it stays with your bank.
+Refer your NRI clients to NRI Foundation: they get Form 146 at ₹999 flat, and documents your branch can process the first time. We never touch the money; it stays with your bank.
 
 DM me to set up a referral link for your branch.
 ```

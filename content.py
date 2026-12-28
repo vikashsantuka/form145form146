@@ -72,7 +72,7 @@ FAQS = [
     ("What are Form 145 and Form 146?", "They are the new names for Form 15CA and Form 15CB. Form 145 is the online declaration you file on the income tax portal before money is sent abroad. Form 146 is the certificate from a practising Chartered Accountant that confirms the nature of the payment, the tax due and the TDS rate. They replaced 15CA and 15CB from 1 April 2026 under the Income-tax Act, 2025 and the Income-tax Rules, 2026."),
     ("Is Form 145 the same as Form 15CA?", "Yes, in purpose. Form 145 does the job Form 15CA used to do, and Form 146 does the job of Form 15CB. Banks now ask for the new forms, but many people and even some bank staff still say 15CA/15CB."),
     ("When do I need Form 146 (the CA certificate)?", "When the money you are sending is taxable in India and the amount is above the threshold (₹5 lakh in a financial year under the old rules, which the new rules broadly carried forward), the bank will ask for Form 146 alongside Form 145. Property sale proceeds, rent, NRO interest and business payments abroad commonly need it. We confirm this free for your case."),
-    ("How much does it cost?", "Form 145 filing is free. A Form 146 CA certificate with complete bank paperwork costs ₹999, whatever the source of the money: rent, NRO interest, savings, dividends, property sale, inheritance, shares or business payments. Customers referred by a partner bank pay ₹499. Your bank's own charges are separate. Courier, notarisation and apostille are charged at actual cost and agreed upfront."),
+    ("How much does it cost?", "Form 145 filing is free. A Form 146 CA certificate with complete bank paperwork costs ₹999, whatever the source of the money: rent, NRO interest, savings, dividends, property sale, inheritance, shares or business payments. The price is the same if your bank referred you. Your bank's own charges are separate. Courier, notarisation and apostille are charged at actual cost and agreed upfront."),
     ("How fast will I get my certificate?", "Usually within 24 to 48 working hours after we have your complete documents. Simple NRO interest or rent cases are often done the same day."),
     ("Do I need to visit India or my bank branch?", "No. The work is done online and over WhatsApp. Most banks accept the remittance request through internet banking, email from your registered address or your relationship manager. Where a bank insists on originals, we arrange pick-up or courier."),
     ("Which banks do you work with?", "All of them. The forms are the same for every bank. We regularly prepare paperwork for Axis, HDFC, ICICI, SBI, Kotak, IDFC FIRST, Bank of Baroda, Bank of India, Yes Bank, DBS, HSBC and Standard Chartered, and we keep their current remittance forms ready."),
@@ -648,7 +648,7 @@ def register(b):
     pricing_faq = [FAQS[3], ("Why is it so cheap?", f"{b.BRAND} is built by NRIs for NRIs. We keep the certificate near cost so that every NRI can repatriate legally and without stress, and we earn on optional services such as tax returns and complex advisory."),
                    ("Are there hidden charges?", "No. Anything outside the standard package, such as notarisation, apostille or a lower TDS certificate application, is quoted and agreed before we start.")]
     page(slug="pricing", nav="pricing", title="Pricing: Form 145 free, Form 146 at ₹999 | " + b.SITE_NAME,
-         desc="Form 145 filing free. Form 146 with bank paperwork ₹999 flat for every case, property and inheritance included. ₹499 via partner banks. No hidden fees.",
+         desc="Form 145 filing free. Form 146 with bank paperwork ₹999 flat for every case, property and inheritance included, whether you come direct or through your bank. No hidden fees.",
          h1="Pricing", body=lambda L: f"""
 <section class="hero"><div class="wrap"><p class="eyebrow">Pricing</p><h1>Near-free, and the same quality for everyone</h1><p class="lead prose">No pay-what-you-like guessing. One clear price for the certificate and all the bank paperwork, and an upfront quote for anything unusual.</p></div></section>
 <section><div class="wrap"><div class="price-grid">{price_cards(L)}</div>
@@ -749,7 +749,7 @@ def register(b):
 <section class="hero"><div class="wrap"><p class="eyebrow">Banks</p><h1>Form 145 and Form 146 for your bank</h1><p class="lead prose">The forms are the same everywhere, but every bank has its own request letter, A2 format and checklist. Pick your bank to see what it asks for.</p></div></section>
 <section><div class="wrap grid g3">{''.join(f'<a class="card" href="{L("banks/" + s)}"><h3>{_h.escape(n)}</h3><p class="muted">Outward remittance documents, Form A2 and Form 145/146 for {_h.escape(n)} NRO accounts.</p><span class="more">See checklist →</span></a>' for s, n in BANKS)}</div>
 <p class="muted small" style="margin-top:16px">Bank names are used only to describe which bank's paperwork we prepare. {b.BRAND} is independent and not affiliated with these banks unless stated.</p></div></section>
-<section class="band"><div class="wrap grid g2" style="align-items:center"><div><h2>Are you a bank?</h2><p class="muted">Refer customers who need Form 145/146 and we return them with a complete, bank-ready pack at ₹499. No change to your remittance relationship with the customer.</p><a class="btn btn-primary" href="{L('bank-partners')}">Bank partnerships</a></div></div></section>""", priority="0.8")
+<section class="band"><div class="wrap grid g2" style="align-items:center"><div><h2>Are you a bank?</h2><p class="muted">Refer customers who need Form 145/146 and we return them with a complete, bank-ready pack at ₹999 flat. No change to your remittance relationship with the customer.</p><a class="btn btn-primary" href="{L('bank-partners')}">Bank partnerships</a></div></div></section>""", priority="0.8")
 
     BANK_SHORT = {"sbi": "SBI", "hsbc": "HSBC", "dbs-bank": "DBS Bank", "standard-chartered": "Standard Chartered"}
     for s, n in BANKS:
@@ -785,12 +785,12 @@ def register(b):
 
     # ---------------- Bank partners ----------------
     page(slug="bank-partners", title="Bank partnerships: Form 145/146 for your NRI customers | " + b.SITE_NAME,
-         desc="For banks and NRI desks: refer customers who need Form 145 and Form 146. Bank-ready packs at ₹499 in 24-48 hours, with no change to your remittance.",
+         desc="For banks and NRI desks: refer customers who need Form 145 and Form 146. Bank-ready packs at ₹999 flat in 24-48 hours, with no change to your remittance.",
          h1="Bank partnerships", body=lambda L: f"""
 <section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">For banks, NRI desks and wealth teams</p>
 <h1>Stop losing remittances to paperwork</h1>
 <p class="lead">Customers drop off when they hear "get a 15CB from a CA". Refer them to us and they come back with a complete, bank-ready Form 145, Form 146 and A2 pack in 24 to 48 hours.</p>
-<ul class="ticks"><li>₹499 per certificate for bank-referred customers</li><li>Your checklist and formats, every time</li><li>We never handle the remittance or approach your customer for other banking</li><li>Single point of contact for your branches and RMs</li></ul></div>
+<ul class="ticks"><li>₹999 flat per certificate for your customers</li><li>Your checklist and formats, every time</li><li>We never handle the remittance or approach your customer for other banking</li><li>Single point of contact for your branches and RMs</li></ul></div>
 {lead_form(L, heading="Talk to our partnerships team", sub="Tell us about your bank or branch network. We reply within one working day.", lead_type="bank_partner", fid="bp", show_bank=False)}</div></section>
 <section><div class="wrap grid g3">
 <div class="card"><h3>Higher conversion</h3><p class="muted">Customers who would have parked money in NRO complete their remittance with you.</p></div>
@@ -964,7 +964,7 @@ def price_cards(L):
     return f"""
 <div class="price"><span class="pill pill-accent">Always free</span><h3>Form 145</h3><div class="amt">₹0</div><ul><li>Right part chosen for your case</li><li>Filed with you on the income tax portal</li><li>Acknowledgement ready for your bank</li></ul><a class="btn btn-ghost" href="{L('get-started')}">File free</a></div>
 <div class="price featured"><span class="pill">Most NRIs choose this</span><h3>Form 146</h3><div class="amt">₹999 <small>flat, per certificate</small></div><ul><li>One price: rent, NRO balance, FD interest, property sale, inheritance, shares, business payments</li><li>Capital gains or tax computation included</li><li>CA-signed Form 146 with UDIN</li><li>Form 145 filing, Form A2 and bank letter</li><li>DTAA rate applied where you qualify, excess TDS flagged for refund</li><li>Free corrections if the bank asks</li></ul><a class="btn btn-primary" href="{L('get-started')}">Get started</a></div>
-<div class="price"><span class="pill">Through your bank</span><h3>Bank-referred customers</h3><div class="amt">₹499 <small>per certificate</small></div><ul><li>Standard package</li><li>When a partner bank refers you</li><li>Pack formatted to that bank's checklist</li></ul><a class="btn btn-ghost" href="{L('bank-partners')}">For banks</a></div>"""
+<div class="price"><span class="pill">Through your bank</span><h3>Bank-referred customers</h3><div class="amt">₹999 <small>flat, per certificate</small></div><ul><li>Same price and same package as direct clients</li><li>Pack formatted to your bank's checklist</li><li>Your bank still handles the remittance</li></ul><a class="btn btn-ghost" href="{L('bank-partners')}">For banks</a></div>"""
 
 
 # ======================= Round 2 additions =======================

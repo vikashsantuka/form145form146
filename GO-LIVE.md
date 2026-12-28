@@ -49,7 +49,7 @@ Use UTM links so every lead in the CRM shows its source, e.g.
 Bank/RM referral links: `?ref=hdfc-andheri` (saved as campaign, channel = referral).
 
 ## 7. Settings to fill in (build.py, then rebuild)
-- `PRICE_STD / PRICE_BANK` — currently ₹999 / ₹499.
+- `PRICE_STD` — currently ₹999, for every client including bank-referred ones.
 - `CLAIMS_MODE = "safe"` — switch to "full" to show "Largest issuer in the world", "Lowest fee in the world" and "Government registered: ITD · MCA · MSME · DGFT". Only do this after filling `REGISTRATIONS` (actual numbers) and `CLAIM_EVIDENCE` (the footnote, e.g. certificates issued per year and source).
 - `SOCIAL` — WhatsApp channel, YouTube, Instagram, Facebook, LinkedIn, X links (appear in footer + Google's knowledge panel).
 - `GA4_ID`, `META_PIXEL_ID` — analytics and Meta ads tracking (lead events fire automatically).

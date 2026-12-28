@@ -110,7 +110,7 @@ Our fees:
 • Form 145 (formerly 15CA): FREE
 • Form 146 (formerly 15CB), signed by a practising CA: ₹999
 • Property sale, inheritance or capital gains: ₹999
-• Referred by your bank: ₹499
+• Referred by your bank: ₹999, same price
 Includes your bank's remittance forms and checklist. No hidden charges.
 ```
 
