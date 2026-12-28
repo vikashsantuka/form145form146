@@ -21,7 +21,7 @@ BATCH4_GUIDES = [
 <ol><li>Is the payment taxable in India at all? Many services delivered entirely abroad are not.</li><li>If it is, the rate: under the Income-tax Act, or the lower treaty (DTAA) rate if the vendor gives a Tax Residency Certificate and Form 10F (now Form 41).</li><li>Whether tax was deducted before paying, and the amount to remit after tax.</li></ol>
 <h2>Documents to keep ready</h2>
 <ul><li>Invoice and contract or purchase order</li><li>Vendor's country, address and bank details</li><li>Vendor's Tax Residency Certificate and Form 10F, if a treaty rate is claimed</li><li>Your PAN and TAN (if tax is deducted)</li></ul>
-<p>Form 146 is needed when the payment is taxable and over \u20b95 lakh in the year; below that, Form 145 alone usually does. We file Form 145 free and issue Form 146 at {price_std} incl. GST. <a href="{get-started}">Send us the invoice</a> and we tell you what your bank needs the same day.</p>
+<p>Form 146 is needed when the payment is taxable and over \u20b95 lakh in the year; below that, Form 145 alone usually does. We file Form 145 free and issue Form 146 at {price_std} flat. <a href="{get-started}">Send us the invoice</a> and we tell you what your bank needs the same day.</p>
 """, faqs=[
         ("Do I need Form 145/146 to pay a foreign freelancer?", "Usually yes, if the payment is for a service and could be taxable in India. If it is not taxable, a short Form 145 declaration may be enough. A CA confirms which applies."),
         ("Is Form 146 needed for import of goods?", "No. Payments for imports are on the list of remittances that do not need Form 145/146. The bank asks for import documents instead."),

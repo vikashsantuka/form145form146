@@ -44,7 +44,7 @@ TODAY = date.today().isoformat()
 
 # ---- Prices (change here, rebuild) ----
 PRICE_STD, PRICE_BANK = "₹999", "₹499"
-PRICE_TAX_NOTE = "incl. GST"  # confirmed by Vikash 27 Nov 2026
+# Not GST-registered yet (Vikash, 28 Dec 2026): never say prices include GST. On registration the fee becomes ₹999 + GST.
 
 # ---- "Why us" claims ----
 # "safe": wording we can stand behind today. "full": the original 15ca15cb.com claims (largest issuer, lowest fee in

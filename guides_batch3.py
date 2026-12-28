@@ -18,7 +18,7 @@ BATCH3_GUIDES = [
 <tr><td>Where it is filed</td><td>Income tax e-filing portal</td><td>Income tax e-filing portal, from the CA's login</td></tr>
 <tr><td>What it says</td><td>Who is paying whom, how much, why, and what tax was paid</td><td>The nature of the money, the tax due, the rate applied and any treaty (DTAA) benefit</td></tr>
 <tr><td>Always needed?</td><td>Yes, for most remittances (in a short form when no certificate is needed)</td><td>Only when the payment is taxable and above ₹5 lakh in the year</td></tr>
-<tr><td>Our fee</td><td>Free</td><td>{price_std} incl. GST, whatever the source of the money</td></tr>
+<tr><td>Our fee</td><td>Free</td><td>{price_std} flat, whatever the source of the money</td></tr>
 </tbody></table></div>
 <h2>The order matters</h2>
 <ol><li>The CA prepares and uploads Form 146.</li><li>You accept it on the portal and file Form 145, which picks up the Form 146 details.</li><li>Both acknowledgements go to your bank with Form A2.</li></ol>
@@ -184,7 +184,7 @@ BATCH3_GUIDES = [
 <h2>Reducing the tax</h2>
 <p>Reinvesting the gain in another house in India, or in specified capital gains bonds, can reduce or remove the tax. See <a href="{g:save-tax-on-property-sale-nri}">how NRIs save tax on a property sale</a>.</p>
 <h2>Then repatriate</h2>
-<p>Once tax is settled, up to USD 1 million a year can go abroad with Form 145 and Form 146 ({price_std} incl. GST with us). See <a href="{p:repatriate/property-sale-proceeds}">property sale proceeds</a>.</p>
+<p>Once tax is settled, up to USD 1 million a year can go abroad with Form 145 and Form 146 ({price_std} flat with us). See <a href="{p:repatriate/property-sale-proceeds}">property sale proceeds</a>.</p>
 """, faqs=[
         ("What is the LTCG tax rate for NRIs on property?", "12.5% without indexation for long-term gains on sales on or after 23 July 2024, plus surcharge (depending on income) and 4% cess."),
         ("Can NRIs use indexation?", "No. The option of 20% with indexation for property bought before 23 July 2024 is only for resident individuals and HUFs."),

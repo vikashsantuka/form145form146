@@ -94,7 +94,7 @@ def register_locations(b, page, lead_form, faq_block, cta_band, cert_mock):
         cfaq = [
             (f"Do I need to visit your office in {c['name']}?", ("No. Everything can be done online by WhatsApp, email and video call. You are welcome to visit our " + off["label"].lower() + " at " + off["street"] + ", " + off["locality"] + " " + off["postal"] + " by appointment.") if off else f"No. We handle {c['name']} cases fully online by WhatsApp, email and video call, wherever you live."),
             (f"Can you work with my bank branch in {c['name']}?", "Yes. We prepare Form 145, Form 146, Form A2 and the bank's own request letter to match your branch's checklist. Most branches accept them by email from your registered address or through internet banking."),
-            ("What does it cost?", f"Form 145 is free. Form 146 with bank paperwork is {b.PRICE_STD} incl. GST, the same price for property, inheritance and capital gains cases."),
+            ("What does it cost?", f"Form 145 is free. Form 146 with bank paperwork is {b.PRICE_STD} flat, the same price for property, inheritance and capital gains cases."),
         ]
         cases = "".join(f"<li>{_h.escape(x)}</li>" for x in c["cases"])
         sch = [b.faq_schema(cfaq), b.service_schema(f"Form 145 and Form 146 for NRIs in {c['name']}", c["local"], 999, "form-145-146-in/" + c["slug"])]
@@ -117,7 +117,7 @@ def register_locations(b, page, lead_form, faq_block, cta_band, cert_mock):
             return f"""
 <section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">{_h.escape(c['name'])}, {_h.escape(c['state'])}</p>
 <h1>Form 145 and Form 146 (15CA/15CB) for NRIs in {_h.escape(c['name'])}</h1>
-<p class="lead">Property, rent, deposits or an inheritance in {_h.escape(c['name'])}? We prepare the CA certificate, file the declaration and fill your bank's forms so your money reaches your account abroad. Form 145 free, Form 146 at {b.PRICE_STD} incl. GST.</p>
+<p class="lead">Property, rent, deposits or an inheritance in {_h.escape(c['name'])}? We prepare the CA certificate, file the declaration and fill your bank's forms so your money reaches your account abroad. Form 145 free, Form 146 at {b.PRICE_STD} flat.</p>
 <div class="btn-row"><a class="btn btn-primary" href="#lead-city">Get a free check</a></div></div>{cert_mock()}</div></section>
 <section><div class="wrap article-grid"><div class="prose">
 <h2>NRIs and {_h.escape(c['name'])}</h2><p>{_h.escape(c['local'])}</p>
@@ -135,5 +135,5 @@ def register_locations(b, page, lead_form, faq_block, cta_band, cert_mock):
 <p class="small">Other cities: {others}</p>
 </div><aside class="sticky-side" id="lead-city">{lead_form(L, fid='cy')}</aside></div></section>{cta_band(L)}"""
         page(slug="form-145-146-in/" + c["slug"], title=f"Form 145/146 (15CA/15CB) CA for NRIs in {c['name']} | {b.BRAND}",
-             desc=f"Form 145 and Form 146 (formerly 15CA/15CB) for NRIs with property, rent, deposits or inheritance in {c['name']}. Form 145 free, Form 146 at ₹999 incl. GST, bank forms included.",
+             desc=f"Form 145 and Form 146 (formerly 15CA/15CB) for NRIs with property, rent, deposits or inheritance in {c['name']}. Form 145 free, Form 146 at ₹999 flat, bank forms included.",
              h1=f"Form 145 and Form 146 in {c['name']}", crumb=c["name"], crumbs=[("Cities", "form-145-146-in")], body=body, schema=sch, priority="0.7")
