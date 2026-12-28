@@ -90,7 +90,7 @@
     else {
       forms = 'Form 145 and Form 146';
       var complex = acct === 'biz' || src === 'cg' || src === 'inh';
-      price = complex ? '\u20b91,499 incl. GST' : '\u20b9999 incl. GST';
+      price = '\u20b9999 incl. GST';
       note = complex ? 'Includes the capital gains or tax computation, Form 146 with UDIN, Form 145 filing, Form A2 and your bank\u2019s letter.' : 'Includes Form 146 with UDIN, Form 145 filing, Form A2 and your bank\u2019s letter.';
     }
     var labels = { nro: 'NRO', nre: 'NRE/FCNR', biz: 'Business payment', std: 'rent/interest/savings', cg: 'property/shares sale', inh: 'inheritance', gift: 'gift', big: 'over 5 lakh', small: 'up to 5 lakh' };

@@ -24,7 +24,7 @@ Post each video to Instagram Reels, YouTube Shorts and Facebook Reels with the c
 - **Hook:** "Sold a flat in India and want the money abroad? Don't go to the bank yet."
 - **Body:** "First the buyer deducts TDS. Then you need Form 145, and a CA certificate in Form 146. Then your bank's own forms. Miss one and the bank sends it back."
   On screen: **TDS ✔ Form 145 ✔ Form 146 ✔ Bank forms ✔**
-- **Body 2:** "We do all four steps for you. Property sale certificate: ₹1,499."
+- **Body 2:** "We do all four steps for you. Property sale certificate: ₹999."
 - **Close:** standard ending.
 
 ## R3. "Why your bank rejected your transfer"
@@ -55,7 +55,7 @@ Post each video to Instagram Reels, YouTube Shorts and Facebook Reels with the c
 - **Hook:** "Your parents left you money or property in India. How do you take it abroad?"
 - **Body:** "You'll need proof: the will or succession certificate, death certificate, and bank statements. Then Form 145 and Form 146. It sounds hard. We'll guide you step by step."
   On screen: **Will / succession ✔ Form 145 ✔ Form 146 ✔**
-- **Close:** "Inheritance certificate: ₹1,499." + standard ending.
+- **Close:** "Inheritance certificate: ₹999." + standard ending.
 
 ## R8. "Do I even need Form 146?"
 - **Hook:** "Not everyone needs a CA certificate. Here's a quick check."

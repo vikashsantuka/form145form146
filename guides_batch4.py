@@ -21,7 +21,7 @@ BATCH4_GUIDES = [
 <ol><li>Is the payment taxable in India at all? Many services delivered entirely abroad are not.</li><li>If it is, the rate: under the Income-tax Act, or the lower treaty (DTAA) rate if the vendor gives a Tax Residency Certificate and Form 10F (now Form 41).</li><li>Whether tax was deducted before paying, and the amount to remit after tax.</li></ol>
 <h2>Documents to keep ready</h2>
 <ul><li>Invoice and contract or purchase order</li><li>Vendor's country, address and bank details</li><li>Vendor's Tax Residency Certificate and Form 10F, if a treaty rate is claimed</li><li>Your PAN and TAN (if tax is deducted)</li></ul>
-<p>Form 146 is needed when the payment is taxable and over \u20b95 lakh in the year; below that, Form 145 alone usually does. We file Form 145 free and issue Form 146 from {price_std} incl. GST. <a href="{get-started}">Send us the invoice</a> and we tell you what your bank needs the same day.</p>
+<p>Form 146 is needed when the payment is taxable and over \u20b95 lakh in the year; below that, Form 145 alone usually does. We file Form 145 free and issue Form 146 at {price_std} incl. GST. <a href="{get-started}">Send us the invoice</a> and we tell you what your bank needs the same day.</p>
 """, faqs=[
         ("Do I need Form 145/146 to pay a foreign freelancer?", "Usually yes, if the payment is for a service and could be taxable in India. If it is not taxable, a short Form 145 declaration may be enough. A CA confirms which applies."),
         ("Is Form 146 needed for import of goods?", "No. Payments for imports are on the list of remittances that do not need Form 145/146. The bank asks for import documents instead."),
@@ -39,7 +39,7 @@ BATCH4_GUIDES = [
 <p>It is different when the payment is really for a service, such as customisation, implementation or support. That part may be taxable, and Form 146 then sets out the rate.</p>
 <h2>What to send your CA</h2>
 <ul><li>Invoice and licence or subscription agreement</li><li>What you actually get: a licence, a hosted service, or work done for you</li><li>The vendor's country and, if available, Tax Residency Certificate</li></ul>
-<p>Each case turns on the contract, so have a CA look at it once and reuse the reasoning for renewals. <a href="{get-started}">Send us the invoice</a> for a free check. Form 145 is free; Form 146 from {price_std}.</p>
+<p>Each case turns on the contract, so have a CA look at it once and reuse the reasoning for renewals. <a href="{get-started}">Send us the invoice</a> for a free check. Form 145 is free; Form 146 at {price_std}.</p>
 """, faqs=[
         ("Is a SaaS subscription royalty?", "Generally not, after the Supreme Court's 2021 Engineering Analysis ruling, for standard software licences and subscriptions. Payments that are really for services can still be taxable. A CA confirms it from the contract."),
         ("Why is my bank asking for 15CA for a software invoice?", "Banks must collect Form 145 for most payments abroad that are not on the exempt list. If the payment is not taxable, it is usually the short version."),
@@ -56,7 +56,7 @@ BATCH4_GUIDES = [
 <p>Because the bank cannot judge this itself, it asks for Form 145 and often a Form 146 from a CA that sets out the split and the tax position. Personal remittances by residents for repaying a loan may also count towards your <a href="{g:lrs-vs-nro-usd-1-million-limit}">LRS limit of USD 250,000</a> a year.</p>
 <h2>Documents to keep ready</h2>
 <ul><li>Loan agreement and the latest statement showing principal and interest due</li><li>Lender's name, address and bank details abroad</li><li>Proof of how the loan was used, if the bank asks</li><li>Your PAN and bank statement</li></ul>
-<p>If the overseas account you used is closed, the lender may give you a payment link or another account. Make sure the beneficiary on Form A2 matches the one on Form 145/146. <a href="{get-started}">Send us your statement</a> and we will tell you exactly what your bank needs. Form 145 free; Form 146 from {price_std}.</p>
+<p>If the overseas account you used is closed, the lender may give you a payment link or another account. Make sure the beneficiary on Form A2 matches the one on Form 145/146. <a href="{get-started}">Send us your statement</a> and we will tell you exactly what your bank needs. Form 145 free; Form 146 at {price_std}.</p>
 """, faqs=[
         ("Is loan principal repayment taxable?", "No. Repaying principal is not income for the lender. Interest may be, depending on the treaty, which is why banks ask for Form 145/146."),
         ("Does repaying a foreign loan count under LRS?", "For resident individuals, personal remittances generally count towards the USD 250,000 a year LRS limit. Your bank will ask for the LRS declaration with Form A2."),

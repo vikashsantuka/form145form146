@@ -45,7 +45,7 @@ NRI Foundation now makes it simple for NRIs to send money from India abroad.
 
 ✅ Form 145 (formerly 15CA): FREE
 ✅ Form 146 (formerly 15CB), signed by a practising CA: ₹999
-✅ Property sale, inheritance, capital gains: ₹1,499
+✅ Property sale, inheritance, capital gains: ₹999
 ✅ Your bank's forms and checklist included
 
 👉 WhatsApp +91 78900 00890 or tap the link in bio.
@@ -67,7 +67,7 @@ Sold property in India? Here's how the money gets to you abroad 🏠➡️✈️
 3️⃣ Form 145 + CA certificate in Form 146
 4️⃣ Your bank's remittance forms
 
-Miss one step and the bank sends it back. We do all four with you. Property sale certificate: ₹1,499.
+Miss one step and the bank sends it back. We do all four with you. Property sale certificate: ₹999.
 
 👉 WhatsApp +91 78900 00890 or tap the link in bio.
 ```
@@ -202,7 +202,7 @@ Sold a flat in India? Don't go to the bank yet ✋
 
 TDS ✔ Form 145 ✔ Form 146 ✔ Bank forms ✔
 
-We handle all of it. Property sale certificate: ₹1,499. Your own bank makes the transfer; we just make sure it goes through the first time.
+We handle all of it. Property sale certificate: ₹999. Your own bank makes the transfer; we just make sure it goes through the first time.
 
 👉 WhatsApp +91 78900 00890 or tap the link in bio.
 ```
@@ -240,7 +240,7 @@ What was missing: the succession papers matched to each account, and a Form 146 
 
 The fix: one checklist, one CA certificate per transfer, and the bank's own form filled correctly.
 
-Inherited money in India? Inheritance certificate: ₹1,499.
+Inherited money in India? Inheritance certificate: ₹999.
 
 👉 WhatsApp +91 78900 00890 or tap the link in bio.
 ```
@@ -276,7 +276,7 @@ Our prices. Simple. 💯
 
 Form 145: FREE
 Form 146: ₹999
-Property sale / inheritance / capital gains: ₹1,499
+Property sale / inheritance / capital gains: ₹999
 Referred by your bank: ₹499
 
 Includes your bank's remittance forms and checklist.
@@ -503,7 +503,7 @@ Sold shares or mutual funds in India? 📈
 
 1. Proceeds land in NRO (or NRE if you invested from abroad via PIS)
 2. Capital gains tax is deducted or paid
-3. Form 145 + Form 146 (capital gains: ₹1,499)
+3. Form 145 + Form 146 (capital gains: ₹999)
 4. Bank's remittance form
 
 👉 WhatsApp +91 78900 00890 or tap the link in bio.
