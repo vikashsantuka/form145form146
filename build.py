@@ -43,7 +43,7 @@ REVIEWED = "November 2026"
 TODAY = date.today().isoformat()
 
 # ---- Prices (change here, rebuild) ----
-PRICE_STD, PRICE_BANK = "₹999", "₹499"
+PRICE_STD = "₹999"
 # Not GST-registered yet (Vikash, 28 Dec 2026): never say prices include GST. On registration the fee becomes ₹999 + GST.
 
 # ---- "Why us" claims ----
