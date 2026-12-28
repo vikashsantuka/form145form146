@@ -654,7 +654,7 @@ def register(b):
 <section class="hero"><div class="wrap"><p class="eyebrow">Pricing</p><h1>Near-free, and the same quality for everyone</h1><p class="lead prose">No pay-what-you-like guessing. One clear price for the certificate and all the bank paperwork, and an upfront quote for anything unusual.</p></div></section>
 <section><div class="wrap"><div class="price-grid">{price_cards(L)}</div>
 <div class="callout" style="margin-top:18px"><b>How we compare.</b> Online CA services we checked in November 2026 publish ₹2,999 to ₹5,000 + GST per remittance for the same Form 145 + Form 146 package, and none offer Form 145 free.</div>
-<p class="muted small" style="margin-top:14px">Prices in Indian rupees, exclusive of GST where applicable. Courier, notarisation, apostille, digital signature and stamp duty for gift deeds are charged at actual cost.</p>
+<p class="muted small" style="margin-top:14px">Prices in Indian rupees, including GST. Courier, notarisation, apostille, digital signature and stamp duty for gift deeds are charged at actual cost.</p>
 <h2 style="margin-top:40px">Add-ons</h2>
 <div class="table-wrap"><table><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody>
 <tr><td>Capital gains computation for property or shares</td><td>Quoted upfront, typically included for single-property cases</td></tr>
