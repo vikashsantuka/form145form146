@@ -72,7 +72,7 @@ FAQS = [
     ("What are Form 145 and Form 146?", "They are the new names for Form 15CA and Form 15CB. Form 145 is the online declaration you file on the income tax portal before money is sent abroad. Form 146 is the certificate from a practising Chartered Accountant that confirms the nature of the payment, the tax due and the TDS rate. They replaced 15CA and 15CB from 1 April 2026 under the Income-tax Act, 2025 and the Income-tax Rules, 2026."),
     ("Is Form 145 the same as Form 15CA?", "Yes, in purpose. Form 145 does the job Form 15CA used to do, and Form 146 does the job of Form 15CB. Banks now ask for the new forms, but many people and even some bank staff still say 15CA/15CB."),
     ("When do I need Form 146 (the CA certificate)?", "When the money you are sending is taxable in India and the amount is above the threshold (₹5 lakh in a financial year under the old rules, which the new rules broadly carried forward), the bank will ask for Form 146 alongside Form 145. Property sale proceeds, rent, NRO interest and business payments abroad commonly need it. We confirm this free for your case."),
-    ("How much does it cost?", "Form 145 filing is free. A Form 146 CA certificate with complete bank paperwork costs ₹999 for standard cases (rent, NRO interest, savings, dividends, gifts) and ₹1,499 for property sale, inheritance and business payments, which include a capital gains or tax computation. Customers referred by a partner bank pay ₹499. All prices include GST. Courier, notarisation and apostille are charged at actual cost and agreed upfront."),
+    ("How much does it cost?", "Form 145 filing is free. A Form 146 CA certificate with complete bank paperwork costs ₹999, whatever the source of the money: rent, NRO interest, savings, dividends, property sale, inheritance, shares or business payments. Customers referred by a partner bank pay ₹499. Your bank's own charges are separate. Courier, notarisation and apostille are charged at actual cost and agreed upfront."),
     ("How fast will I get my certificate?", "Usually within 24 to 48 working hours after we have your complete documents. Simple NRO interest or rent cases are often done the same day."),
     ("Do I need to visit India or my bank branch?", "No. The work is done online and over WhatsApp. Most banks accept the remittance request through internet banking, email from your registered address or your relationship manager. Where a bank insists on originals, we arrange pick-up or courier."),
     ("Which banks do you work with?", "All of them. The forms are the same for every bank. We regularly prepare paperwork for Axis, HDFC, ICICI, SBI, Kotak, IDFC FIRST, Bank of Baroda, Bank of India, Yes Bank, DBS, HSBC and Standard Chartered, and we keep their current remittance forms ready."),
@@ -241,7 +241,7 @@ NEW_GUIDES = [
 <p>Several banks, including HDFC, ICICI and IDFC FIRST, offer an online NRO to NRE request for current income such as interest, with a self-declaration. For larger or capital amounts, every bank asks for Form 145 and Form 146. Your bank's checklist is on its <a href="{banks}">bank page</a>.</p>
 <h2>Mistakes that hold up a transfer</h2>
 <ul><li>Crossing USD 1 million across two banks in the same financial year.</li><li>No source document for a large credit in the NRO account.</li><li>A DTAA rate on Form 146 without a valid Tax Residency Certificate.</li><li>Depositing Indian income directly into NRE instead of NRO in the first place.</li></ul>
-<p>We prepare the whole NRO to NRE pack: Form 146 from ₹999 incl. GST, Form 145 free. <a href="{get-started}">Start with a free check</a>.</p>
+<p>We prepare the whole NRO to NRE pack: Form 146 at ₹999 flat, Form 145 free. <a href="{get-started}">Start with a free check</a>.</p>
 """),
     dict(slug="how-to-file-form-145-online", h1="How to file Form 145 (formerly 15CA) online: step by step",
          desc="A step-by-step guide to filing Form 145 on the income tax e-filing portal in 2026: which part to choose, linking the CA's Form 146, and fixing common errors.",
@@ -276,7 +276,7 @@ NEW_GUIDES = [
 <tr><td>Local CA, walk-in</td><td>₹1,500 to ₹10,000+</td><td>Form 146 only; Form 145 sometimes extra</td></tr>
 <tr><td>Online CA platforms</td><td>₹2,999 to ₹5,000 + GST</td><td>Form 146 and Form 145; bank forms often not</td></tr>
 <tr><td>Bank-tied CAs</td><td>₹2,000 to ₹6,000</td><td>Form 146; you deal with the bank yourself</td></tr>
-<tr><td><b>{brand}</b></td><td><b>Form 145 free. Form 146 ₹999 incl. GST (₹1,499 for property, inheritance, capital gains)</b></td><td>Form 146, Form 145, Form A2, bank request letter, checklist, free corrections</td></tr>
+<tr><td><b>{brand}</b></td><td><b>Form 145 free. Form 146 ₹999 flat, property and inheritance included</b></td><td>Form 146, Form 145, Form A2, bank request letter, checklist, free corrections</td></tr>
 </tbody></table></div>
 <p class="muted small">Market ranges are from published price pages we checked in November 2026 and quotes reported to us by clients. They change often.</p>
 <h2>What should be included</h2>
@@ -305,7 +305,7 @@ NEW_GUIDES = [
 <ol><li>Check the TDS appears in your Form 26AS / AIS against your PAN.</li><li>Compute the actual capital gain, with exemptions for reinvestment in a residential house or specified bonds if you used them.</li><li>File your Indian income tax return for that year. The excess is refunded to your Indian bank account, usually within a few months.</li></ol>
 <h2>Then repatriate</h2>
 <p>Once tax is settled, sale proceeds in your NRO account can go abroad up to USD 1 million per financial year with Form 145 and Form 146. See <a href="{property}">repatriating property sale proceeds</a>.</p>
-<p>Our ₹1,499 (incl. GST) property package includes the capital gains computation, Form 146, Form 145 and the bank pack, and flags excess TDS for refund. <a href="{get-started}">Get a free check</a>.</p>
+<p>Our flat ₹999 property package includes the capital gains computation, Form 146, Form 145 and the bank pack, and flags excess TDS for refund. <a href="{get-started}">Get a free check</a>.</p>
 """),
     dict(slug="lower-tds-certificate-nri", h1="Lower TDS certificate for NRIs: cut TDS before you sell",
          desc="How NRIs apply for a lower or nil TDS deduction certificate (formerly Form 13 / section 197) before selling property or receiving income in India: documents, timeline and savings.",
@@ -358,7 +358,7 @@ GUIDES = GUIDES + NEW_GUIDES
 GUIDE_SEO = {**NEW_SEO, '15ca-15cb-replaced-by-form-145-146': '15CA & 15CB are now Form 145 & 146: what changed (2026)', 'how-nris-repatriate-money-from-india': 'How NRIs repatriate money from India (2026 guide)', 'nri-property-sale-repatriation': 'NRI property sale: repatriate sale proceeds from India', 'repatriate-inheritance-nri': 'Inherited money for NRIs: tax and repatriation', 'why-banks-reject-remittances': 'Why banks reject remittances: 7 Form 145/146 mistakes'}
 
 # ---- Batch 2 guides (30 Nov 2026) and topic groups for the guides hub ----
-from guides_more import MORE_GUIDES, CATEGORIES as GUIDE_CATS, EXISTING_CATS, COMPLEX_SLUGS  # noqa: E402
+from guides_more import MORE_GUIDES, CATEGORIES as GUIDE_CATS, EXISTING_CATS  # noqa: E402
 for _g in GUIDES:
     _g.setdefault("cat", EXISTING_CATS.get(_g["slug"], "basics"))
 for _g in MORE_GUIDES:
@@ -367,13 +367,12 @@ for _g in MORE_GUIDES:
 GUIDES = GUIDES + MORE_GUIDES
 
 # ---- Batch 3 guides, extra countries and city pages (1 Dec 2026) ----
-from guides_batch3 import BATCH3_GUIDES, BATCH3_COMPLEX  # noqa: E402
+from guides_batch3 import BATCH3_GUIDES  # noqa: E402
 from locations import EXTRA_COUNTRIES, register_locations  # noqa: E402
 for _g in BATCH3_GUIDES:
     _g.setdefault("date", "2026-12-01")
     GUIDE_SEO[_g["slug"]] = _g["seo"]
 GUIDES = GUIDES + BATCH3_GUIDES
-COMPLEX_SLUGS = COMPLEX_SLUGS | BATCH3_COMPLEX
 COUNTRIES = COUNTRIES + EXTRA_COUNTRIES
 
 # ---- Batch 4 guides: residents and businesses paying abroad (20 Dec 2026) ----
@@ -434,7 +433,7 @@ def faq_block(items):
 def cta_band(L, text="Sending money out of India? Start with a free check.", button="Get started"):
     import build as b
     return f"""<section class="band-ink"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
-<div><h2 style="margin:0">{text}</h2><p style="margin:.4em 0 0">Free Form 145. Form 146 with full bank paperwork from ₹999 incl. GST. Certificate in 24 to 48 hours.</p></div>
+<div><h2 style="margin:0">{text}</h2><p style="margin:.4em 0 0">Free Form 145. Form 146 with full bank paperwork at ₹999 flat. Certificate in 24 to 48 hours.</p></div>
 <div class="btn-row"><a class="btn btn-primary" href="{L('get-started')}">{button}</a><a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="{b.wa_link()}" target="_blank" rel="noopener">WhatsApp {b.PHONE}</a></div>
 </div></section>"""
 
@@ -463,7 +462,7 @@ def register(b):
 <div>
   <p class="eyebrow">For NRIs and businesses sending money out of India</p>
   <h1>Form 145 &amp; Form 146, done for you<span class="was">The new Form 15CA and 15CB, with your bank paperwork included</span></h1>
-  <p class="lead">Free Form 145 filing. A CA-signed Form 146 certificate with every bank document you need, from ₹999 incl. GST. Your money moves from your NRO account to your account abroad, without a trip to India.</p>
+  <p class="lead">Free Form 145 filing. A CA-signed Form 146 certificate with every bank document you need, at ₹999 flat. Your money moves from your NRO account to your account abroad, without a trip to India.</p>
   <ul class="ticks"><li>Certificate in 24 to 48 hours once documents are in</li><li>Any bank, any amount, any country</li><li>Lowest legal tax: DTAA rates, correct capital gains, excess TDS reclaimed</li><li>Also for residents and businesses paying abroad: <a href="{L('guides/form-145-146-payment-to-foreign-vendor')}">foreign vendors</a>, <a href="{L('guides/form-145-146-software-saas-payment')}">software</a>, <a href="{L('guides/form-145-146-loan-repayment-abroad')}">loan repayment</a></li></ul>
   <div class="btn-row"><a class="btn btn-primary" href="{L('get-started')}">Get my free check</a><a class="btn btn-ghost" href="{L('talk-to-ca')}">Talk to a CA</a></div>
   {country_picker(L)}
@@ -535,7 +534,7 @@ def register(b):
 </div></section>
 """
     page(slug="", title="Form 145 & 146 (new 15CA/15CB) online | Form 145 free",
-         desc="Form 145 and Form 146 (formerly 15CA/15CB) for NRIs, residents and businesses paying abroad. Form 145 filed free; CA-signed Form 146 with bank paperwork from ₹999 in 24-48 hours.",
+         desc="Form 145 and Form 146 (formerly 15CA/15CB) for NRIs, residents and businesses paying abroad. Form 145 filed free; CA-signed Form 146 with bank paperwork at ₹999 in 24-48 hours.",
          h1="Form 145 & Form 146", body=home, priority="1.0",
          schema=[b.faq_schema(FAQS[:6]), b.service_schema("Form 145 and Form 146 for foreign remittance", "Free Form 145 filing and CA-certified Form 146 with bank paperwork for NRI repatriation and outward remittances.", 999, "")])
 
@@ -575,8 +574,8 @@ def register(b):
 
     # ---------------- Form 146 ----------------
     f146_faq = [FAQS[2], FAQS[12], FAQS[4], FAQS[9], ("Will my bank accept a Form 146 from you?", "Yes. Form 146 is a statutory certificate signed by a practising CA with a UDIN. Banks accept it from any practising CA; we also format the pack to each bank's checklist.")]
-    page(slug="form-146", nav="form-146", title="Form 146 (old 15CB) CA certificate online from ₹999, 24-48 hrs",
-         desc="Form 146 is the new Form 15CB: a practising CA's certificate for foreign remittances. CA-signed with UDIN in 24-48 hours, from ₹999 with full bank paperwork.",
+    page(slug="form-146", nav="form-146", title="Form 146 (old 15CB) CA certificate online at ₹999, 24-48 hrs",
+         desc="Form 146 is the new Form 15CB: a practising CA's certificate for foreign remittances. CA-signed with UDIN in 24-48 hours, at ₹999 with full bank paperwork.",
          h1="Form 146", body=lambda L: f"""
 <section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">Formerly Form 15CB</p>
@@ -603,7 +602,7 @@ def register(b):
     legacy_faq = [FAQS[1], ("Will my bank still accept Form 15CA/15CB?", "Not for remittances from 1 April 2026. Banks need Form 145 and Form 146 under the new Act. If your bank's form still says 15CA/15CB, it means the new forms."),
                   FAQS[3]]
     page(slug="15ca-15cb", title="15CA 15CB online for NRIs: now Form 145 & 146 | " + b.SITE_NAME,
-         desc="Looking for Form 15CA and 15CB? From 1 April 2026 they are Form 145 and Form 146. Free 15CA (Form 145) filing and 15CB (Form 146) CA certificate from ₹999.",
+         desc="Looking for Form 15CA and 15CB? From 1 April 2026 they are Form 145 and Form 146. Free 15CA (Form 145) filing and 15CB (Form 146) CA certificate at ₹999.",
          h1="15CA and 15CB", body=lambda L: f"""
 <section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">15CA 15CB online</p>
@@ -648,16 +647,16 @@ def register(b):
     # ---------------- Pricing ----------------
     pricing_faq = [FAQS[3], ("Why is it so cheap?", f"{b.BRAND} is built by NRIs for NRIs. We keep the certificate near cost so that every NRI can repatriate legally and without stress, and we earn on optional services such as tax returns and complex advisory."),
                    ("Are there hidden charges?", "No. Anything outside the standard package, such as notarisation, apostille or a lower TDS certificate application, is quoted and agreed before we start.")]
-    page(slug="pricing", nav="pricing", title="Pricing: Form 145 free, Form 146 from ₹999 | " + b.SITE_NAME,
-         desc="Form 145 filing free. Form 146 with bank paperwork ₹999, or ₹1,499 for property sale and capital gains cases. ₹499 via partner banks. No hidden fees.",
+    page(slug="pricing", nav="pricing", title="Pricing: Form 145 free, Form 146 at ₹999 | " + b.SITE_NAME,
+         desc="Form 145 filing free. Form 146 with bank paperwork ₹999 flat for every case, property and inheritance included. ₹499 via partner banks. No hidden fees.",
          h1="Pricing", body=lambda L: f"""
 <section class="hero"><div class="wrap"><p class="eyebrow">Pricing</p><h1>Near-free, and the same quality for everyone</h1><p class="lead prose">No pay-what-you-like guessing. One clear price for the certificate and all the bank paperwork, and an upfront quote for anything unusual.</p></div></section>
 <section><div class="wrap"><div class="price-grid">{price_cards(L)}</div>
 <div class="callout" style="margin-top:18px"><b>How we compare.</b> Online CA services we checked in November 2026 publish ₹2,999 to ₹5,000 + GST per remittance for the same Form 145 + Form 146 package, and none offer Form 145 free.</div>
-<p class="muted small" style="margin-top:14px">Prices in Indian rupees, exclusive of GST where applicable. Courier, notarisation, apostille, digital signature and stamp duty for gift deeds are charged at actual cost.</p>
+<p class="muted small" style="margin-top:14px">Prices in Indian rupees. Your bank's own charges are separate. Courier, notarisation, apostille, digital signature and stamp duty for gift deeds are charged at actual cost.</p>
 <h2 style="margin-top:40px">Add-ons</h2>
 <div class="table-wrap"><table><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody>
-<tr><td>Capital gains computation for property or shares</td><td>Quoted upfront, typically included for single-property cases</td></tr>
+<tr><td>Capital gains computation for property or shares</td><td>Included in the ₹999</td></tr>
 <tr><td>Lower or nil TDS certificate application (before a property sale)</td><td>Quoted upfront</td></tr>
 <tr><td>Indian income tax return for NRIs (claim back excess TDS)</td><td>Quoted upfront</td></tr>
 <tr><td>Business plans: monthly Form 145/146 for overseas vendor payments</td><td>Fixed monthly fee, <a href="{L('get-started')}">ask for a quote</a></td></tr>
@@ -710,7 +709,7 @@ def register(b):
 <h2>What we handle</h2><ul>{pts}</ul>
 <h2>The process</h2>
 <ol><li>Free check of your documents and your bank's checklist.</li><li>CA computes the tax and issues <a href="{L('form-146')}">Form 146</a> with UDIN.</li><li><a href="{L('form-145')}">Form 145</a> filed free, matched to the certificate.</li><li>Form A2 and bank letter prepared; you submit, the bank remits.</li></ol>
-<h2>Price</h2><p>Form 145 free. Form 146 with bank paperwork {'₹1,499 including the tax computation' if u['slug'] in ('property-sale-proceeds','inheritance','business-payments','shares-mutual-funds') else '₹999'}. Anything extra is quoted before we start. <a href="{L('pricing')}">See pricing</a>.</p>
+<h2>Price</h2><p>Form 145 free. Form 146 with bank paperwork ₹999 flat{', including the tax computation' if u['slug'] in ('property-sale-proceeds','inheritance','business-payments','shares-mutual-funds') else ''}. Anything extra is quoted before we start. <a href="{L('pricing')}">See pricing</a>.</p>
 <h2>Questions</h2>{faq_block(u['faq'])}
 {uc_guides(L, u['slug'])}
 </div><aside class="sticky-side" id="lead-{u['slug']}">{lead_form(L, purpose=purpose_map.get(u['slug'], ''), lead_type=lt, fid='uc')}</aside></div></section>{cta_band(L)}"""
@@ -739,7 +738,7 @@ def register(b):
 <p>Related: <a href="{L('repatriate/property-sale-proceeds')}">property sale proceeds</a> · <a href="{L('repatriate/rental-income')}">rental income</a> · <a href="{L('guides/how-nris-repatriate-money-from-india')}">step-by-step guide</a></p>
 </div><aside class="sticky-side" id="lead-c">{lead_form(L, fid='ct')}</aside></div></section>{cta_band(L)}"""
         page(slug="send-money-from-india-to/" + c["slug"], nav="send-money-abroad", title=f"Send money from India to {c['name']} (NRO to {c['cur']}) | Form 145/146",
-             desc=f"Repatriate NRO funds, rent or property sale proceeds from India to {c['name']}. Form 145 free, Form 146 from ₹999 with DTAA, bank paperwork included.",
+             desc=f"Repatriate NRO funds, rent or property sale proceeds from India to {c['name']}. Form 145 free, Form 146 at ₹999 with DTAA, bank paperwork included.",
              h1=f"Send money from India to {c['name']}", crumb=c["short"], crumbs=[("Send money abroad", "send-money-abroad")], body=body,
              schema=[b.faq_schema(cfaq)], priority="0.7")
 
@@ -766,7 +765,7 @@ def register(b):
             e, es = _h.escape(n), _h.escape(sn)
             return f"""
 <section class="hero"><div class="wrap"><p class="eyebrow">{es} outward remittance</p><h1>{es} outward remittance form, Form A2 and Form 145/146</h1>
-<p class="lead prose">Sending money abroad from {e}? Here is the form set {es} asks for, how to fill Form A2 without a rejection, and when you also need Form 145 and Form 146 (formerly 15CA/15CB). Form 145 is free with us; the CA certificate starts at {b.PRICE_STD} incl. GST.</p>
+<p class="lead prose">Sending money abroad from {e}? Here is the form set {es} asks for, how to fill Form A2 without a rejection, and when you also need Form 145 and Form 146 (formerly 15CA/15CB). Form 145 is free with us; the CA certificate is {b.PRICE_STD} flat.</p>
 <div class="btn-row"><a class="btn btn-primary" href="{L('bank-forms')}">Get the {es} forms</a><a class="btn btn-ghost" href="{b.wa_link()}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></section>
 <section><div class="wrap article-grid"><div class="prose">
 <h2>The {es} outward remittance form set</h2>
@@ -781,7 +780,7 @@ def register(b):
 <h2>Questions</h2>{faq_block(bfaq)}
 </div><aside class="sticky-side" id="lead-b">{lead_form(L, fid='bk')}</aside></div></section>{cta_band(L)}"""
         page(slug="banks/" + s, nav="banks", title=f"{sn} Outward Remittance Form, A2 & Form 145/146 (2026)",
-             desc=f"{sn} outward remittance form set, how to fill Form A2, and when {sn} asks for Form 145/146 (old 15CA/15CB). Get the forms free; CA certificate from ₹999.",
+             desc=f"{sn} outward remittance form set, how to fill Form A2, and when {sn} asks for Form 145/146 (old 15CA/15CB). Get the forms free; CA certificate at ₹999.",
              h1=f"{sn} outward remittance form, Form A2 and Form 145/146", crumb=n, crumbs=[("Banks", "banks")], body=body, schema=[b.faq_schema(bfaq)], priority="0.7")
 
     # ---------------- Bank partners ----------------
@@ -813,7 +812,7 @@ def register(b):
 <section class="hero"><div class="wrap"><p class="eyebrow">Guides</p><h1>NRI repatriation guides</h1><p class="lead prose">{len(GUIDES)} plain-English guides on Form 145 and Form 146 (formerly 15CA and 15CB), moving money out of India, property, inheritance and tax. Written by our CA desk, reviewed {b.REVIEWED}.</p>
 <p class="small" style="margin-top:12px">Jump to: {jump}</p></div></section>
 {secs}
-<section><div class="wrap"><div class="callout"><b>Not sure where to start?</b> Try the free <a href="{L('form-146-checker')}">30-second Form 146 checker</a>, or <a href="{L('get-started')}">send us your case</a> and we will tell you exactly what your bank needs. Form 145 is free; Form 146 from {b.PRICE_STD} incl. GST.</div></div></section>"""
+<section><div class="wrap"><div class="callout"><b>Not sure where to start?</b> Try the free <a href="{L('form-146-checker')}">30-second Form 146 checker</a>, or <a href="{L('get-started')}">send us your case</a> and we will tell you exactly what your bank needs. Form 145 is free; Form 146 at {b.PRICE_STD} flat.</div></div></section>"""
 
     hub_list = {"@context": "https://schema.org", "@type": "ItemList", "name": "NRI repatriation guides",
                 "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": b.abs_url("guides/" + g["slug"]), "name": g["h1"]} for i, g in enumerate(GUIDES)]}
@@ -825,8 +824,7 @@ def register(b):
 
     def fill(txt, L):
         for k, v in {"{get-started}": L("get-started"), "{banks}": L("banks"), "{pricing}": L("pricing"), "{lower-tds}": L("guides/lower-tds-certificate-nri"),
-                     "{property}": L("repatriate/property-sale-proceeds"), "{brand}": b.BRAND, "{price_std}": b.PRICE_STD,
-                     "{price_complex}": b.PRICE_COMPLEX}.items():
+                     "{property}": L("repatriate/property-sale-proceeds"), "{brand}": b.BRAND, "{price_std}": b.PRICE_STD}.items():
             txt = txt.replace(k, v)
         txt = _re.sub(r"\{g:([a-z0-9-]+)\}", lambda m: L("guides/" + m.group(1)), txt)
         return _re.sub(r"\{p:([a-z0-9/-]+)\}", lambda m: L(m.group(1)), txt)
@@ -841,9 +839,7 @@ def register(b):
             rel = (same + other)[:6]
             related = "".join(f'<li><a href="{L("guides/" + o["slug"])}">{o["h1"]}</a></li>' for o in rel)
             faq_html = f'<h2>Quick answers</h2>{faq_block([(q, fill(a, L)) for q, a in faqs])}' if faqs else ""
-            complex_case = g["slug"] in COMPLEX_SLUGS
-            price = (f"Form 146 with bank paperwork is {b.PRICE_COMPLEX} incl. GST for property, inheritance and capital gains cases"
-                     if complex_case else f"Form 146 with bank paperwork is from {b.PRICE_STD} incl. GST")
+            price = f"Form 146 with bank paperwork is {b.PRICE_STD} flat"
             wa = b.wa_link("Hi, I read your guide: " + g["h1"] + ". Can you help with my case?")
             return f"""
 <section><div class="wrap article-grid" style="padding-top:20px"><article class="prose">
@@ -905,7 +901,7 @@ def register(b):
 <h2>Grievance officer</h2><p>{_grievance(b)}. If you are not satisfied with our reply, you can approach the Data Protection Board of India.</p>
 <h2>Cookies</h2><p>The site works without cookies. Analytics and advertising cookies are set only after you click "Accept" on the cookie notice, and you can change your mind by clearing your browser's site data.</p>"""),
         "terms": ("Terms of use", f"""<p>By using {b.SITE_NAME} you agree to these terms.</p><h2>Our service</h2><p>We prepare documentation for outward remittances. Certificates are issued by independent practising Chartered Accountants based on the information and documents you provide. You are responsible for their accuracy and completeness.</p>
-<h2>Fees</h2><p>Fees are as shown on the <a href="/pricing/">pricing page</a> (all prices include GST) or as quoted to you in writing before work starts. Third-party costs such as courier, notarisation or apostille are charged at actuals and agreed upfront. Refunds follow our <a href="/refund-policy/">refund and cancellation policy</a>.</p><h2>Limits</h2><p>Your bank decides whether and when to process a remittance. We are not liable for bank delays, exchange rates or decisions of tax authorities.</p><h2>Contact</h2><p>{b.EMAIL}</p>"""),
+<h2>Fees</h2><p>Fees are as shown on the <a href="/pricing/">pricing page</a> or as quoted to you in writing before work starts. Third-party costs such as courier, notarisation or apostille are charged at actuals and agreed upfront. Refunds follow our <a href="/refund-policy/">refund and cancellation policy</a>.</p><h2>Limits</h2><p>Your bank decides whether and when to process a remittance. We are not liable for bank delays, exchange rates or decisions of tax authorities.</p><h2>Contact</h2><p>{b.EMAIL}</p>"""),
         "refund-policy": ("Refund and cancellation policy", f"""<p class="muted small">Last updated 27 November 2026.</p>
 <p>We want you to pay only for work that helps you. This policy applies to fees paid to {_who(b)} for Form 145, Form 146 and remittance paperwork.</p>
 <h2>Before work starts</h2><p>If you cancel before our CA desk starts on your case, we refund 100% of the fee.</p>
@@ -948,7 +944,7 @@ def register(b):
 <button class="btn btn-primary" type="submit">Show my answer</button>
 <div class="checker-result" id="checker-result" role="status" aria-live="polite" hidden></div>
 </form>
-<p class="muted small" style="margin-top:16px">A guide based on the general rules; your bank's checklist can be stricter. We confirm your exact case free before you pay. Prices include GST.</p>
+<p class="muted small" style="margin-top:16px">A guide based on the general rules; your bank's checklist can be stricter. We confirm your exact case free before you pay.</p>
 </div><aside class="sticky-side">{lead_form(L, fid="ck", heading="Prefer a person to check?", sub="A specialist confirms your case on WhatsApp or a call, free.")}</aside></div></section>""")
 
     page(slug="404", noindex=True, title="Page not found | " + b.SITE_NAME, desc="This page has moved. Find Form 145 and Form 146 (formerly 15CA/15CB) help for NRIs on Form145Form146.com.", h1="Not found",
@@ -967,9 +963,8 @@ def _grievance(b):
 def price_cards(L):
     return f"""
 <div class="price"><span class="pill pill-accent">Always free</span><h3>Form 145</h3><div class="amt">₹0</div><ul><li>Right part chosen for your case</li><li>Filed with you on the income tax portal</li><li>Acknowledgement ready for your bank</li></ul><a class="btn btn-ghost" href="{L('get-started')}">File free</a></div>
-<div class="price featured"><span class="pill">Most NRIs choose this</span><h3>Form 146 · standard</h3><div class="amt">₹999 <small>per certificate, incl. GST</small></div><ul><li>Rent, NRO balance and FD interest, dividends, gifts</li><li>CA-signed Form 146 with UDIN</li><li>Form 145 filing, Form A2 and bank letter</li><li>DTAA rate applied where you qualify</li><li>Free corrections if the bank asks</li></ul><a class="btn btn-primary" href="{L('get-started')}">Get started</a></div>
-<div class="price"><span class="pill">With tax computation</span><h3>Form 146 · property &amp; capital gains</h3><div class="amt">₹1,499 <small>per certificate, incl. GST</small></div><ul><li>Property sale, inheritance, shares, business payments</li><li>Capital gains or tax computation included</li><li>Everything in standard</li><li>Excess TDS flagged for refund</li></ul><a class="btn btn-ghost" href="{L('get-started')}">Get started</a></div>
-<div class="price"><span class="pill">Through your bank</span><h3>Bank-referred customers</h3><div class="amt">₹499 <small>per certificate, incl. GST</small></div><ul><li>Standard package</li><li>When a partner bank refers you</li><li>Pack formatted to that bank's checklist</li></ul><a class="btn btn-ghost" href="{L('bank-partners')}">For banks</a></div>"""
+<div class="price featured"><span class="pill">Most NRIs choose this</span><h3>Form 146</h3><div class="amt">₹999 <small>flat, per certificate</small></div><ul><li>One price: rent, NRO balance, FD interest, property sale, inheritance, shares, business payments</li><li>Capital gains or tax computation included</li><li>CA-signed Form 146 with UDIN</li><li>Form 145 filing, Form A2 and bank letter</li><li>DTAA rate applied where you qualify, excess TDS flagged for refund</li><li>Free corrections if the bank asks</li></ul><a class="btn btn-primary" href="{L('get-started')}">Get started</a></div>
+<div class="price"><span class="pill">Through your bank</span><h3>Bank-referred customers</h3><div class="amt">₹499 <small>per certificate</small></div><ul><li>Standard package</li><li>When a partner bank refers you</li><li>Pack formatted to that bank's checklist</li></ul><a class="btn btn-ghost" href="{L('bank-partners')}">For banks</a></div>"""
 
 
 # ======================= Round 2 additions =======================
@@ -1012,7 +1007,7 @@ def why_us(b, L):
         ("Largest* Form 145/146 (15CA/15CB) issuer in the world" if full else "Remittance certificates are all we do",
          "Thousands of NRIs and businesses trust us with their remittance paperwork." if full else "Specialists in Form 145/146, so your pack matches what banks ask for the first time."),
         ("Lowest fee in the world*" if full else "Among the lowest fees anywhere",
-         f"Form 145 free, Form 146 from {b.PRICE_STD}. Our prices include GST. Online CA services we checked in November 2026 charge ₹2,999 to ₹5,000 + GST per remittance."),
+         f"Form 145 free, Form 146 at {b.PRICE_STD} flat. Online CA services we checked in November 2026 charge ₹2,999 to ₹5,000 + GST per remittance."),
         ("Government registered" if full else "Independent practising CAs",
          (("Registered with " + regs + ".") if regs else "Registered with the Income Tax Department, MCA, MSME (Udyam) and DGFT. Every Form 146 is signed by a practising CA with UDIN.") if full else "Every Form 146 is signed by a practising Chartered Accountant with a UDIN you can verify on the ICAI website."),
         ("Any bank, any amount", "From a ₹50,000 rent transfer to crores of sale proceeds, with every Indian bank."),

@@ -12,6 +12,6 @@ for (const [slug, name] of banks) {
   <li>${name} outward remittance request / NRO repatriation letter, signed</li><li>PAN card and passport or OCI card</li><li>Source-of-funds documents: sale deed, rent agreement, will or succession papers, FD/interest certificates</li>
   <li>Beneficiary details abroad: account number or IBAN, SWIFT/BIC, bank name and address</li><li>Tax Residency Certificate and Form 10F if a DTAA rate is used</li></ol>
   <h2>Tips</h2><ul><li>Use the same name spelling as on your ${name} account on every document.</li><li>For large amounts, ask your relationship manager about the bank's preferential rate before submitting.</li><li>Keep the SWIFT copy (MT103) for your overseas bank.</li></ul>
-  <h2>Let us do it for you</h2><p>Form 145 free · Form 146 with all ${name} paperwork ₹999 (standard) or ₹1,499 (property sale, inheritance, capital gains). Start at <b>form145form146.com/get-started</b>.</p></body></html>`);
+  <h2>Let us do it for you</h2><p>Form 145 free · Form 146 with all ${name} paperwork ₹999 flat. Start at <b>form145form146.com/get-started</b>.</p></body></html>`);
   await p.pdf({ path: 'src/assets/forms/' + slug + '.pdf', format: 'A4', printBackground: true }); }
 await b.close(); console.log('forms', banks.length); })();

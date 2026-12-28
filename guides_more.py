@@ -131,7 +131,7 @@ MORE_GUIDES = [
 <h2>Step 5: repatriate</h2>
 <p>Proceeds of inherited property can be sent abroad from NRO within the <a href="{g:usd-1-million-repatriation-limit}">USD 1 million per financial year</a> limit, with documents showing the inheritance and the sale. You will need:</p>
 <ul class="ticks"><li>Form 146 from a CA certifying the capital gain and tax paid</li><li>Form 145 filed on the portal</li><li>Inheritance papers, sale deed, TDS certificates</li><li>Your bank's request letter / Form A2</li></ul>
-<p>Our fee for property and inheritance cases is {price_complex} incl. GST for Form 146 with the bank paperwork; Form 145 is free. <a href="{get-started}">Start with a free check</a>.</p>
+<p>Our fee for property and inheritance cases is {price_std} flat for Form 146 with the bank paperwork; Form 145 is free. <a href="{get-started}">Start with a free check</a>.</p>
 """, faqs=[
         ("Is inheritance taxable for NRIs in India?", "No. Receiving property or money by inheritance is not taxed in India. Tax applies to income from it afterwards and to gains when you sell it."),
         ("Whose purchase date counts for inherited property?", "The previous owner's. The holding period and cost of acquisition of the previous owner carry over to you, so most inherited property sales are long-term."),
@@ -166,7 +166,7 @@ MORE_GUIDES = [
 <li>File Form 145; submit both to your bank with the request letter.</li>
 </ol>
 <p>Your country of residence may tax these gains too. A <a href="{g:dtaa-trc-form-10f-nri}">tax treaty</a> decides who taxes what and gives credit for Indian tax.</p>
-<p>Capital gains cases are {price_complex} incl. GST for Form 146 with bank paperwork. <a href="{get-started}">Get a free check</a>.</p>
+<p>Capital gains cases are {price_std} flat for Form 146 with bank paperwork. <a href="{get-started}">Get a free check</a>.</p>
 """, faqs=[
         ("Do NRIs get the ₹1.25 lakh exemption on equity gains?", "Yes. The yearly exemption on long-term gains from listed equity shares and equity-oriented funds applies to NRIs as well."),
         ("Why was TDS deducted when I redeemed my mutual fund?", "Fund houses must deduct tax at source on redemptions by NRIs. If more was deducted than your actual tax, you can claim the difference in your Indian income tax return."),
@@ -200,7 +200,7 @@ MORE_GUIDES = [
 </ul>
 <h2>What the bank will ask for</h2>
 <ul class="ticks"><li>Pension payment order or pension credit statement</li><li>EPF or PPF closure / settlement statement</li><li>Form 26AS / AIS showing any TDS</li><li>Form 146 from a CA (taxable amounts) and Form 145</li></ul>
-<p>We prepare Form 146 for pension and provident fund cases at {price_std} incl. GST, with Form 145 free. <a href="{get-started}">Ask us what your bank needs</a>.</p>
+<p>We prepare Form 146 for pension and provident fund cases at {price_std} flat, with Form 145 free. <a href="{get-started}">Ask us what your bank needs</a>.</p>
 """, faqs=[
         ("Is my Indian pension taxable if I live abroad?", "Pension for services rendered in India is generally taxable in India. Whether your country of residence also taxes it depends on the tax treaty; you usually get a credit for tax paid in one country."),
         ("Is EPF withdrawal taxable for NRIs?", "It is tax-free after five years of continuous service. Before that, part of the withdrawal is taxable and TDS applies."),
@@ -350,6 +350,3 @@ EXISTING_CATS = {
     "repatriate-inheritance-nri": "property",
 }
 
-# Guides whose Form 146 fee is the property / inheritance / capital gains price
-COMPLEX_SLUGS = {"nri-property-sale-repatriation", "tds-on-nri-property-sale", "lower-tds-certificate-nri", "repatriate-inheritance-nri",
-                 "sell-inherited-property-nri", "nri-shares-mutual-funds-repatriation"}

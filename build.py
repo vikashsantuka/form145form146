@@ -43,8 +43,8 @@ REVIEWED = "November 2026"
 TODAY = date.today().isoformat()
 
 # ---- Prices (change here, rebuild) ----
-PRICE_STD, PRICE_COMPLEX, PRICE_BANK = "₹999", "₹1,499", "₹499"
-PRICE_TAX_NOTE = "incl. GST"  # confirmed by Vikash 27 Nov 2026
+PRICE_STD, PRICE_BANK = "₹999", "₹499"
+# Not GST-registered yet (Vikash, 28 Dec 2026): never say prices include GST. On registration the fee becomes ₹999 + GST.
 
 # ---- "Why us" claims ----
 # "safe": wording we can stand behind today. "full": the original 15ca15cb.com claims (largest issuer, lowest fee in
@@ -312,7 +312,7 @@ def org_schema():
         **({"location": [{"@type": "Place", "name": "Registered office", "address": {"@type": "PostalAddress", "streetAddress": "Room No. 118, 6th Floor, Stephen House, 56E, Hemanta Basu Sarani, BBD Bag", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "postalCode": "700001", "addressCountry": "IN"}}]} if REGISTERED_OFFICE else {}),
         **({"legalName": LEGAL_ENTITY} if LEGAL_ENTITY else {}),
         "areaServed": ["IN", "US", "GB", "CA", "AU", "AE", "SG", "DE", "NZ"],
-        "priceRange": "₹0 – ₹1,499",
+        "priceRange": "₹0 – ₹999",
         "sameAs": [v for v in SOCIAL.values() if v],
         "knowsAbout": ["Form 145", "Form 146", "Form 15CA", "Form 15CB", "NRO repatriation", "outward remittance", "DTAA", "TDS on remittances"],
     }
