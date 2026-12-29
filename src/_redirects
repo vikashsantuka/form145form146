@@ -7,5 +7,32 @@
 /blog          /guides/ 301
 /blog/*        /guides/ 301
 /contact       /get-started/ 301
-# Truncated link seen in Search Console (Dec 2026)
+# Truncated guide links seen in Search Console (Dec 2026). Exact paths only, no splats, so the real pages never match.
 /guides/nri-agricultural-  /guides/nri-agricultural-land-sale/ 301
+/guides/nre-nro-fcnr-  /guides/nre-nro-fcnr-fixed-deposits/ 301
+/guides/nre-nro-fcnr-/  /guides/nre-nro-fcnr-fixed-deposits/ 301
+/guides/nre-nro-fcnr-fixed-  /guides/nre-nro-fcnr-fixed-deposits/ 301
+/guides/nre-nro-fcnr-fixed-/  /guides/nre-nro-fcnr-fixed-deposits/ 301
+/guides/usd-1-million-  /guides/usd-1-million-repatriation-limit/ 301
+/guides/usd-1-million-/  /guides/usd-1-million-repatriation-limit/ 301
+/guides/nri-power-of-attorney  /guides/nri-power-of-attorney-property-sale/ 301
+/guides/nri-power-of-attorney/  /guides/nri-power-of-attorney-property-sale/ 301
+/guides/sell-inherited-  /guides/sell-inherited-property-nri/ 301
+/guides/sell-inherited-/  /guides/sell-inherited-property-nri/ 301
+/guides/nri-residential-status-  /guides/nri-residential-status-days/ 301
+/guides/nri-residential-status-/  /guides/nri-residential-status-days/ 301
+/guides/nri-residential-  /guides/nri-residential-status-days/ 301
+/guides/nri-residential-/  /guides/nri-residential-status-days/ 301
+/guides/nri-agricultural-land-  /guides/nri-agricultural-land-sale/ 301
+/guides/nri-agricultural-land-/  /guides/nri-agricultural-land-sale/ 301
+/guides/tds-on-nro-fd-  /guides/tds-on-nro-fd-interest/ 301
+/guides/tds-on-nro-fd-/  /guides/tds-on-nro-fd-interest/ 301
+/guides/15ca-15cb-replaced-  /guides/15ca-15cb-replaced-by-form-145-146/ 301
+/guides/15ca-15cb-replaced-/  /guides/15ca-15cb-replaced-by-form-145-146/ 301
+/guides/nri-capital-gains-tax-  /guides/nri-capital-gains-tax-property/ 301
+/guides/nri-capital-gains-tax-/  /guides/nri-capital-gains-tax-property/ 301
+/guides/form-145-vs-form-146  /guides/form-145-vs-form-146-difference/ 301
+/guides/form-145-vs-form-146/  /guides/form-145-vs-form-146-difference/ 301
+/guides/form-145-vs-  /guides/form-145-vs-form-146-difference/ 301
+/guides/form-145-vs-/  /guides/form-145-vs-form-146-difference/ 301
+/guides/nri-agricultural-/  /guides/nri-agricultural-land-sale/ 301
