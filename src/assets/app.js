@@ -51,6 +51,25 @@
       document.body.appendChild(bar);
     }
   }
+  // Lead source for WhatsApp chats: add a short "Ref:" tag to the prefilled text, so the team can log where each chat came from.
+  function leadSource() {
+    var src = read('nrif_utm_source');
+    if (!src) {
+      var r = read('nrif_referrer'), m = r.match(/^https?:\/\/([^\/]+)/);
+      var host = m ? m[1].replace(/^www\./, '') : '';
+      src = !host ? 'direct' : /google\./.test(host) ? 'google' : /bing\./.test(host) ? 'bing' : /facebook|fb\.|m\.facebook/.test(host) ? 'facebook' : /instagram/.test(host) ? 'instagram' : /youtube|youtu\.be/.test(host) ? 'youtube' : /quora/.test(host) ? 'quora' : /chatgpt|openai|perplexity|claude|gemini|copilot/.test(host) ? 'ai-' + host.split('.')[0] : host;
+    }
+    var land = (read('nrif_landing') || location.pathname).replace(/^\/|\/$/g, '') || 'home';
+    return src.slice(0, 30) + ' / ' + land.slice(0, 50);
+  }
+  function addWaRef(a) {
+    try {
+      var u = new URL(a.href), t = u.searchParams.get('text') || '';
+      if (t.indexOf('(Ref: ') > -1) return;
+      u.searchParams.set('text', (t ? t + ' ' : '') + '(Ref: ' + leadSource() + ')');
+      a.href = u.toString();
+    } catch (e) {}
+  }
   function track(name, params) {
     if (window.gtag) window.gtag('event', name, params || {});
     if (window.fbq && name === 'whatsapp_click') window.fbq('track', 'Contact');
@@ -59,7 +78,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href') || '';
-    if (h.indexOf('wa.me/' + (CFG.whatsapp || 'x')) > -1) track('whatsapp_click', { page: location.pathname, link_text: (a.textContent || '').trim().slice(0, 40) });
+    if (h.indexOf('wa.me/' + (CFG.whatsapp || 'x')) > -1) { addWaRef(a); track('whatsapp_click', { page: location.pathname, link_text: (a.textContent || '').trim().slice(0, 40) }); }
     else if (h.indexOf('tel:') === 0) track('phone_click', { page: location.pathname });
     else if (h.indexOf('mailto:') === 0) track('email_click', { page: location.pathname });
     else if (/\.pdf($|\?)/.test(h)) track('file_download', { file_name: h.split('/').pop() });
