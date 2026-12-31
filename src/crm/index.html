@@ -95,7 +95,7 @@ aside h2 { font:800 1.2rem var(--display); margin:0 0 4px; }
 </style>
 </head>
 <body>
-<header><h1>NRIF Lead Desk</h1><span class="kv">Form145Form146.com</span><span class="sp"></span><span id="who" class="kv"></span><button id="leadsTab" hidden>Leads</button><button id="socialTab" hidden>Social</button><button id="growthTab" hidden>Growth</button><a id="libLink" class="btn" href="https://docs.google.com/spreadsheets/d/1ZFDdDaJrT67YpdfcdI1lYLcGA7ouKemCmSA0WvHp3NE/edit" target="_blank" rel="noopener" title="Team library: bank forms, checklists, training, rules (Google Drive)" hidden>Library</a><button id="add" hidden>+ Add lead</button><button id="teamBtn" hidden>Team</button><button id="csv" hidden>Export CSV</button><button id="out" hidden>Sign out</button></header>
+<header><h1>NRIF Lead Desk</h1><span class="kv">Form145Form146.com</span><span class="sp"></span><span id="who" class="kv"></span><button id="leadsTab" hidden>Leads</button><button id="socialTab" hidden>Social</button><button id="growthTab" hidden>Growth</button><a id="libLink" class="btn" href="https://docs.google.com/spreadsheets/d/1ZFDdDaJrT67YpdfcdI1lYLcGA7ouKemCmSA0WvHp3NE/edit" target="_blank" rel="noopener" title="Team library: bank forms, checklists, training, rules (Google Drive)" hidden>Library</a><button id="replyBtn" hidden>Write a reply</button><button id="add" hidden>+ Add lead</button><button id="teamBtn" hidden>Team</button><button id="csv" hidden>Export CSV</button><button id="out" hidden>Sign out</button></header>
 <main>
   <section id="login" class="login">
     <h2 style="margin-top:0;font-family:var(--display)">Sign in</h2>
@@ -173,7 +173,7 @@ async function boot() {
   if (!session) return;
   const { data, error } = await sb.from("nrif_leads").select("*").order("created_at", { ascending: false }).limit(2000);
   if (error) { $("lmsg").textContent = "Signed in, but this account is not on the team list yet. Ask the admin to add " + session.user.email + "."; return; }
-  $("login").hidden = true; $("app").hidden = false; ["add","csv","out","leadsTab","socialTab","growthTab","libLink"].forEach(i => $(i).hidden = false);
+  $("login").hidden = true; $("app").hidden = false; ["add","replyBtn","csv","out","leadsTab","socialTab","growthTab","libLink"].forEach(i => $(i).hidden = false);
   $("who").textContent = session.user.email;
   leads = data;
   staff = (await sb.from("nrif_staff").select("*").order("name")).data || [];
@@ -373,6 +373,52 @@ function openTeam() {
 }
 $("teamBtn").onclick = openTeam;
 
+// Reply helper: paste a WhatsApp chat, get the reply drafted from approved wording. Nothing is sent from here.
+function openReply() {
+  const d = $("drawer"); d.hidden = false; d.style.width = "min(560px,100%)";
+  d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h2>Write a reply</h2><button id="x">Close</button></div>
+    <p class="kv">Paste what the client wrote on WhatsApp. You get a reply that asks only for what they haven't given yet. Read it, then copy it into the chat.</p>
+    <label for="r_chat">Client's messages</label><textarea id="r_chat" style="min-height:140px" placeholder="Hi, I want to move 15 lakh from IndusInd NRO to NRE. What are your charges?"></textarea>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="r_first" style="width:auto" checked> This is our first message to them (adds the footer)</label>
+    <div class="row-actions"><button class="primary" id="r_go">Write the reply</button></div>
+    <div class="msg" id="r_msg" role="status"></div><div id="r_out" hidden>
+      <div id="r_hold" class="ai" style="border-left:4px solid var(--accent)" hidden></div>
+      <label for="r_text">Reply</label><textarea id="r_text" style="min-height:320px"></textarea>
+      <div class="row-actions"><button class="primary" id="r_copy">Copy reply</button><button id="r_lead">Save as new lead</button></div></div>`;
+  $("x").onclick = () => { d.hidden = true; d.style.width = ""; };
+  let last = null;
+  $("r_go").onclick = async () => {
+    const chat = $("r_chat").value.trim();
+    if (!chat) { $("r_msg").textContent = "Paste the client's message first."; return; }
+    $("r_go").disabled = true; $("r_out").hidden = true; $("r_msg").textContent = "Reading the chat…";
+    const { data, error } = await sb.functions.invoke("nrif-reply-agent", { body: { chat, first_reply: $("r_first").checked } });
+    if (!$("r_go")) return;
+    $("r_go").disabled = false;
+    if (error) {
+      const why = error.context && error.context.json ? await error.context.json().catch(() => null) : null;
+      $("r_msg").textContent = (why && why.error) || "Couldn't reach the reply helper. Try again."; return;
+    }
+    last = { ...data, chat };
+    $("r_msg").textContent = data.facts.staff_note || "";
+    $("r_hold").hidden = !data.hold.length;
+    $("r_hold").textContent = data.hold.length ? "Check before you send:\n" + data.hold.map(h => "• " + h).join("\n") : "";
+    $("r_text").value = data.reply; $("r_out").hidden = false;
+  };
+  $("r_copy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("r_text").value); $("r_copy").textContent = "Copied"; }
+    catch { $("r_text").select(); $("r_copy").textContent = "Press Ctrl+C"; }
+    setTimeout(() => { if ($("r_copy")) $("r_copy").textContent = "Copy reply"; }, 2000);
+  };
+  $("r_lead").onclick = () => {
+    const f = last.facts; d.style.width = ""; open(null);
+    current.message = last.chat.slice(0, 2000); current.utm_source = "whatsapp";
+    Object.entries({ name: f.client_name, country: f.country, amount_band: f.amount, bank: f.bank, purpose: last.purpose }).forEach(([k, v]) => { if (v) $("d_" + k).value = v; });
+    $("d_note").value = f.staff_note || "";
+    $("dmsg").textContent = "Add the name and WhatsApp number, then press Add lead.";
+  };
+}
+$("replyBtn").onclick = openReply;
+
 async function save() {
   const f = k => { const v = $("d_" + k).value.trim(); return v === "" ? null : v; };
   const row = {};
@@ -380,6 +426,7 @@ async function save() {
   const st = staff.find(s => s.email === row.owner_email);
   if (st) row.owner = st.name || st.email; else if (!current.id) { delete row.owner_email; } else { delete row.owner_email; }
   row.auto_email_opt_out = $("d_auto_email_opt_out").checked;
+  if (!current.id && current.message) { row.message = current.message; row.utm_source = current.utm_source; }
   if (!row.name) { $("dmsg").textContent = "Name is required."; return; }
   const note = $("d_note").value.trim();
   if (note) row.notes = `[${new Date().toLocaleString("en-IN")} · ${$("who").textContent}] ${note}` + (current.notes ? "\n" + current.notes : "");
